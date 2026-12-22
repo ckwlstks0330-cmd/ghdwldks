@@ -521,23 +521,6 @@ button{font-family:inherit;}
 .video-link:hover{color:var(--burgundy); text-decoration:underline; text-underline-offset:4px;}
 .video-link .ico{width:16px; height:16px;}
 
-/* 두 번째(전체 영상) 카드는 모바일에서 좌우형으로 간결하게 */
-.video-card--compact{
-  display:grid; grid-template-columns:42% minmax(0,1fr);
-  align-items:stretch;
-}
-.video-card--compact .video-thumb{aspect-ratio:auto; height:100%; min-height:112px;}
-.video-card--compact .video-play{width:42px; height:42px; margin:-21px 0 0 -21px;}
-.video-card--compact .video-play .ico{width:19px; height:19px;}
-.video-card--compact .video-duration{right:6px; bottom:6px; font-size:11px; padding:3px 7px;}
-.video-card--compact .video-duration .ico{display:none;}
-.video-card--compact .video-body{padding:12px 12px 8px; justify-content:center;}
-.video-card--compact .video-meta{margin-bottom:5px; gap:4px 6px;}
-.video-card--compact .video-badge{font-size:11.5px; padding:2px 8px;}
-.video-card--compact .video-date{font-size:12px;}
-.video-card--compact .video-body h3{font-size:16px; margin-bottom:0;}
-.video-card--compact .video-link{font-size:13.5px; min-height:44px;}
-
 /* ==========================================================================
    상품 안내
    ========================================================================== */
@@ -936,7 +919,7 @@ button{font-family:inherit;}
    ========================================================================== */
 @media (min-width:640px){
   .gallery{grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px;}
-  .video-card--compact{grid-template-columns:38% minmax(0,1fr);}
+  .video-list{grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; align-items:stretch;}
 }
 
 /* ==========================================================================
@@ -1022,28 +1005,14 @@ button{font-family:inherit;}
   /* 방송 */
   .sec-broadcast{padding:84px 0 92px;}
   .sec-broadcast .sec-head{margin-bottom:34px;}
-  .video-list{grid-template-columns:1.1fr .9fr; gap:24px; align-items:stretch;}
+  .video-list{grid-template-columns:repeat(2, minmax(0,1fr)); gap:22px; align-items:stretch;}
   .video-body{padding:20px 22px 14px;}
-  .video-body h3{font-size:21px; margin-bottom:9px;}
+  .video-body h3{font-size:clamp(18px, 1.7vw, 21px); margin-bottom:9px;}
   .video-desc{display:block; font-size:15.5px;}
   .video-link{font-size:15.5px; min-height:46px; margin-top:4px;}
   .video-play{width:70px; height:70px; margin:-35px 0 0 -35px;}
   .video-play .ico{width:29px; height:29px;}
   .video-duration{font-size:13.5px; padding:5px 11px; right:14px; bottom:14px;}
-
-  .video-card--compact{display:flex; flex-direction:column;}
-  .video-card--compact .video-thumb{aspect-ratio:16 / 9; height:auto; min-height:0;}
-  .video-card--compact .video-play{width:62px; height:62px; margin:-31px 0 0 -31px;}
-  .video-card--compact .video-play .ico{width:25px; height:25px;}
-  .video-card--compact .video-duration{font-size:13px; padding:4px 10px; right:12px; bottom:12px;}
-  .video-card--compact .video-duration .ico{display:block;}
-  .video-card--compact .video-body{padding:20px 22px 14px; justify-content:flex-start;}
-  .video-card--compact .video-meta{margin-bottom:8px; gap:8px;}
-  .video-card--compact .video-badge{font-size:13px; padding:4px 11px;}
-  .video-card--compact .video-date{font-size:14px;}
-  .video-card--compact .video-body h3{font-size:21px; margin-bottom:9px;}
-  .video-card--compact .video-desc{display:block;}
-  .video-card--compact .video-link{font-size:15.5px; min-height:46px;}
 
   /* 상품 */
   #products{padding-bottom:92px;}
@@ -1295,7 +1264,34 @@ html.is-year-end .sec-broadcast::after{
 html.is-year-end .site-footer{
   border-top:1px solid var(--xmas-gold-line);
   background:linear-gradient(180deg, #223a31 0%, #1b2f27 100%);
+  padding-bottom:calc(var(--bar-h) + 70px);
 }
+
+/* 6) 뉴욕 크리스마스 캐롤 — 하단 고정 바 위 오른쪽 토글 (html.is-year-end일 때만 노출) */
+html.is-year-end .carol-toggle{
+  position:fixed; right:14px; bottom:calc(var(--bar-h) + 12px); z-index:950;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  min-height:44px; padding:0 15px;
+  border-radius:999px;
+  border:1px solid rgba(195,154,82,.85);
+  background:linear-gradient(180deg, #fffdf8 0%, #f6ecdc 100%);
+  color:var(--burgundy-deep);
+  font-size:13.5px; font-weight:800; letter-spacing:-.01em; line-height:1;
+  white-space:nowrap;
+  box-shadow:0 6px 18px rgba(90,52,20,.22), inset 0 1px 0 rgba(255,255,255,.85);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .18s ease, color .18s ease, border-color .18s ease, transform .12s ease, box-shadow .18s ease;
+}
+html.is-year-end .carol-toggle:hover{border-color:var(--xmas-gold);}
+html.is-year-end .carol-toggle:active{transform:scale(.96);}
+html.is-year-end .carol-toggle.is-on{
+  background:linear-gradient(135deg, #8c1d2e 0%, #6e1422 100%);
+  color:#fbf3e2;
+  border-color:rgba(231,197,127,.9);
+  box-shadow:0 6px 18px rgba(110,20,34,.34), inset 0 1px 0 rgba(255,255,255,.16);
+}
+html.is-year-end .toast{bottom:calc(var(--bar-h) + 66px);}
 html.is-year-end .xmas-foot-greeting{
   display:flex; width:fit-content; align-items:center; gap:6px;
   margin:0 0 12px; padding:4px 13px 4px 6px;
@@ -1319,6 +1315,9 @@ html.is-year-end .xmas-foot-greeting{
   html.is-year-end .product-card--feature::after{width:56px; height:56px; top:12px; right:12px;}
   html.is-year-end .inquiry-card::after,
   html.is-year-end .contact-card::after{width:60px; height:60px; top:-18px; right:22px;}
+  html.is-year-end .site-footer{padding-bottom:calc(var(--bar-h) + 78px);}
+  html.is-year-end .carol-toggle{right:22px; bottom:calc(var(--bar-h) + 30px);}
+  html.is-year-end .toast{bottom:calc(var(--bar-h) + 92px);}
 }
 @media (prefers-reduced-motion: reduce){
   html.is-year-end .xmas-flake{display:none;}
@@ -1533,7 +1532,7 @@ html.is-year-end .xmas-foot-greeting{
   </div>
 
   <!-- ==========================================================================
-       방송에 소개된 이야기 (YouTube 2편)
+       방송에 소개된 이야기 (YouTube 4편)
        ========================================================================== -->
   <section class="section sec-broadcast" id="broadcast" aria-labelledby="h-broadcast">
     <div class="container">
@@ -1546,7 +1545,7 @@ html.is-year-end .xmas-foot-greeting{
       <div class="video-list">
 
         <!-- ① EBS 한국기행 (메인 카드) -->
-        <article class="video-card video-card--main">
+        <article class="video-card">
           <a class="video-thumb" href="https://www.youtube.com/watch?v=SopRWtXHgVo" target="_blank" rel="noopener noreferrer" aria-label="EBS 한국기행 영상 — 유튜브에서 새 창으로 보기">
             <img src="images/yt-ebs.jpg" alt="EBS 한국기행 방송 썸네일 — 은퇴 후 8년, 산골 홀로 대섰더니" width="800" height="450" loading="lazy" decoding="async">
             <span class="video-play" aria-hidden="true"><svg class="ico ico-fill"><use href="#i-play"/></svg></span>
@@ -1565,8 +1564,28 @@ html.is-year-end .xmas-foot-greeting{
           </div>
         </article>
 
-        <!-- ② KBS 인간극장 (전체 영상) -->
-        <article class="video-card video-card--compact">
+        <!-- ② EBS 한국기행 (그 겨울, 내 곁에 4부) -->
+        <article class="video-card">
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=l1DE3mKyErw" target="_blank" rel="noopener noreferrer" aria-label="EBS 한국기행 ‘그 겨울, 내 곁에 4부 - 그 집 아궁이 불타오르네’ 영상 — 유튜브에서 새 창으로 보기">
+            <img src="images/yt-ebs2.jpg" alt="EBS 한국기행 ‘그 겨울, 내 곁에 4부 - 그 집 아궁이 불타오르네’ 방송 썸네일 — 아궁이 앞에 마주 앉은 김정리 씨와 김성욱 씨" width="800" height="450" loading="lazy" decoding="async">
+            <span class="video-play" aria-hidden="true"><svg class="ico ico-fill"><use href="#i-play"/></svg></span>
+            <span class="video-duration"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>11분 16초</span>
+          </a>
+          <div class="video-body">
+            <p class="video-meta">
+              <span class="video-badge">EBS 한국기행</span>
+              <span class="video-date">2020년 2월 27일 방송</span>
+            </p>
+            <h3>그 겨울, 내 곁에 4부 - 그 집 아궁이 불타오르네</h3>
+            <p class="video-desc">경남 거창 산골에서 칡을 캐며 겨울을 나는 김성욱 씨와 이웃집 어머니 김정리 씨의 따뜻한 아궁이 이야기.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=l1DE3mKyErw" target="_blank" rel="noopener noreferrer">
+              유튜브에서 보기<svg class="ico" aria-hidden="true"><use href="#i-external"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- ③ KBS 인간극장 (전체 영상) -->
+        <article class="video-card">
           <a class="video-thumb" href="https://www.youtube.com/watch?v=cxgv1WzAcDw" target="_blank" rel="noopener noreferrer" aria-label="KBS 인간극장 ‘어떤 인연이길래’ 전체 영상 — 유튜브에서 새 창으로 보기">
             <img src="images/yt-kbs.jpg" alt="KBS 인간극장 ‘어떤 인연이길래’ 방송 썸네일" width="800" height="450" loading="lazy" decoding="async">
             <span class="video-play" aria-hidden="true"><svg class="ico ico-fill"><use href="#i-play"/></svg></span>
@@ -1580,6 +1599,26 @@ html.is-year-end .xmas-foot-greeting{
             <h3>어떤 인연이길래</h3>
             <p class="video-desc">5부에 귀농 첫해부터 키운 오미자 수확·나눔 이야기가 담겨 있어요.</p>
             <a class="video-link" href="https://www.youtube.com/watch?v=cxgv1WzAcDw" target="_blank" rel="noopener noreferrer">
+              유튜브에서 보기<svg class="ico" aria-hidden="true"><use href="#i-external"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- ④ KBS 인간극장 (거창 읍내 시장 편) -->
+        <article class="video-card">
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=9cqbmmGRD2E" target="_blank" rel="noopener noreferrer" aria-label="KBS 인간극장 ‘거창 읍내 시장을 온 모단 아지매와 성욱씨’ 영상 — 유튜브에서 새 창으로 보기">
+            <img src="images/yt-kbs2.jpg" alt="KBS 인간극장 ‘거창 읍내 시장을 온 모단 아지매와 성욱씨’ 방송 썸네일 — 어묵 꼬치를 먹는 성욱 씨와 모단 아지매" width="800" height="450" loading="lazy" decoding="async">
+            <span class="video-play" aria-hidden="true"><svg class="ico ico-fill"><use href="#i-play"/></svg></span>
+            <span class="video-duration"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>2분 10초</span>
+          </a>
+          <div class="video-body">
+            <p class="video-meta">
+              <span class="video-badge video-badge--kbs">KBS 인간극장</span>
+              <span class="video-date">2018년 3월 7일 방송</span>
+            </p>
+            <h3>거창 읍내 시장을 온 모단 아지매와 성욱씨</h3>
+            <p class="video-desc">거창 읍내 시장에 나온 모단 아지매와 성욱 씨. 큰 새우를 사고 어묵 꼬치를 나눠 먹으며, 집에 계신 할아버지의 안부를 살피는 정다운 장날입니다.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=9cqbmmGRD2E" target="_blank" rel="noopener noreferrer">
               유튜브에서 보기<svg class="ico" aria-hidden="true"><use href="#i-external"/></svg>
             </a>
           </div>
@@ -1902,6 +1941,14 @@ html.is-year-end .xmas-foot-greeting{
 </div>
 
 <!-- ==========================================================================
+     [HOLIDAY 2026] 뉴욕 크리스마스 캐롤
+     - html.is-year-end(2027-01-01 00:00 이전)일 때만 버튼이 보이고 자동 재생을 시도합니다.
+     - preload="none"이라 페이지를 열기만 해서는 음원을 받지 않고, 첫 사용자 터치 때 재생을 시작합니다.
+     ========================================================================== -->
+<audio id="xmasCarol" src="media/carol.mp3?v=20261222" preload="none" loop></audio>
+<button type="button" id="xmasCarolToggle" class="xmas carol-toggle is-off" aria-pressed="false" aria-label="크리스마스 캐롤 소리 켜기">🔇 캐롤 끔</button>
+
+<!-- ==========================================================================
      사진 라이트박스
      ========================================================================== -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
@@ -1938,8 +1985,117 @@ html.is-year-end .xmas-foot-greeting{
     doc.classList.add('is-year-end');
     var yearEndLeft = YEAR_END_UNTIL.getTime() - Date.now();
     if (yearEndLeft > 0) {
-      setTimeout(function(){ doc.classList.remove('is-year-end'); }, Math.min(yearEndLeft, 2147483647));
+      setTimeout(function(){
+        doc.classList.remove('is-year-end');
+        stopCarolForYearEnd();
+      }, Math.min(yearEndLeft, 2147483647));
     }
+  }
+
+  /* ---------- [HOLIDAY 2026] 뉴욕 크리스마스 캐롤 ----------
+     - html.is-year-end(2027-01-01 00:00 이전)일 때만 버튼이 보이고 자동 재생을 시도합니다.
+     - 첫 사용자 터치(pointerdown·touchend·click·keydown)에 재생을 시도하고,
+       스크롤처럼 브라우저가 play()를 거절하면 리스너를 남겨 두었다가 다음 탭에서 다시 시도합니다.
+       실제로 재생이 시작된 뒤에만(play() 성공) 리스너를 해제합니다.
+     - 토글로 직접 끄면(userMuted) 다시 자동으로 켜지지 않고, 버튼을 다시 누르면 켜집니다.
+     - 전화·문자처럼 다른 앱으로 나가는 링크를 누를 때는 켜지 않습니다.
+     - 2027-01-01 00:00에 is-year-end가 떨어지면 재생을 멈추고 리스너도 정리합니다. */
+  var carol = document.getElementById('xmasCarol');
+  var carolToggle = document.getElementById('xmasCarolToggle');
+  var carolUserMuted = false;
+  var carolUnlocked = false;
+  var carolListenersOn = false;
+  var carolFirstEvents = ['pointerdown', 'touchend', 'click', 'keydown'];
+
+  function isYearEnd(){
+    return doc.classList.contains('is-year-end');
+  }
+  function updateCarolToggle(){
+    if (!carol || !carolToggle) return;
+    var playing = !carol.paused && !carol.ended;
+    carolToggle.textContent = playing ? '🎄 캐롤 ON' : '🔇 캐롤 끔';
+    carolToggle.classList.toggle('is-on', playing);
+    carolToggle.classList.toggle('is-off', !playing);
+    carolToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    carolToggle.setAttribute('aria-label', playing ? '크리스마스 캐롤 소리 끄기' : '크리스마스 캐롤 소리 켜기');
+  }
+  function stopCarolFirstListeners(){
+    if (!carolListenersOn) return;
+    carolListenersOn = false;
+    carolFirstEvents.forEach(function(type){
+      document.removeEventListener(type, onCarolFirstInteraction, true);
+    });
+  }
+  function markCarolUnlocked(){
+    if (carolUnlocked) return;
+    carolUnlocked = true;
+    stopCarolFirstListeners();
+  }
+  function carolLeavesPage(target){
+    var link = target && target.closest ? target.closest('a[href]') : null;
+    return !!link && link.getAttribute('href').charAt(0) !== '#';
+  }
+  function tryStartCarol(){
+    if (!carol || !isYearEnd()) return null;
+    if (carolUnlocked || carolUserMuted) return null;
+    var result;
+    try {
+      result = carol.play();
+    } catch (err) {
+      return null;
+    }
+    if (result && typeof result.then === 'function') {
+      result.then(markCarolUnlocked).catch(function(){});
+    } else if (!carol.paused) {
+      markCarolUnlocked();
+    }
+    return result;
+  }
+  function onCarolFirstInteraction(e){
+    if (!isYearEnd() || carolUnlocked || carolUserMuted) return;
+    if (carolToggle && carolToggle.contains(e.target)) return;
+    if (carolLeavesPage(e.target)) return;
+    tryStartCarol();
+  }
+  function stopCarolForYearEnd(){
+    stopCarolFirstListeners();
+    carolUserMuted = true;
+    if (carol && !carol.paused) carol.pause();
+    updateCarolToggle();
+  }
+  if (carol && carolToggle) {
+    carolToggle.addEventListener('click', function(e){
+      e.stopPropagation();
+      if (!isYearEnd()) return;
+      stopCarolFirstListeners();
+      if (!carol.paused && !carol.ended) {
+        carolUserMuted = true;
+        carol.pause();
+      } else {
+        carolUserMuted = false;
+        var result;
+        try {
+          result = carol.play();
+        } catch (err) {
+          result = null;
+        }
+        if (result && typeof result.catch === 'function') result.catch(function(){});
+      }
+      updateCarolToggle();
+    });
+    carol.addEventListener('play', function(){
+      markCarolUnlocked();
+      updateCarolToggle();
+    });
+    carol.addEventListener('pause', updateCarolToggle);
+    carol.addEventListener('ended', updateCarolToggle);
+    if (isYearEnd()) {
+      carolListenersOn = true;
+      carolFirstEvents.forEach(function(type){
+        document.addEventListener(type, onCarolFirstInteraction, true);
+      });
+    }
+    updateCarolToggle();
   }
 
   var header = document.getElementById('siteHeader');
