@@ -43,8 +43,8 @@
     · 주소: 경남 거창군 가북면 송정길 83
   추후 확정되면 바꿀 부분
     · 문의전화를 바꿀 때: 이 파일에서 010-9838-3558, 010-9063-1037을 모두 찾아 바꾸기 (tel:/sms: 링크·화면 표기 모두 포함)
-    · 수액 판매 시기·가격·배송비: #products 수액 안내 카드의 "별도 문의" / "확인 중" 표시
-    · 카카오톡 채널: #location 안의 "추후 오픈"
+    · 수액 판매 시기·가격·배송비: #products 안의 "봄 소식" 카드(#sap)
+    · 카카오톡 채널: #location 안에 숨겨 둔 줄(hidden)
 -->
 
 <!-- [THEME 2026-12-22] 첫 화면이 그려지기 전에 저장된 화면 밝기를 바로 적용합니다. (기본값: 다크) -->
@@ -54,6 +54,8 @@
     var t = localStorage.getItem('omija-theme');
     if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
   }catch(e){}
+  // 첫 화면에서는 아래 고정 바를 숨깁니다. (맨 아래 스크립트가 다시 보여 줌)
+  if ('IntersectionObserver' in window) document.documentElement.classList.add('bar-auto');
 })();
 </script>
 <style>
@@ -1616,11 +1618,95 @@ html[data-theme="dark"].is-year-end .xmas-foot-greeting{
   border-color:rgba(243,215,150,.42); background:rgba(255,255,255,.05); color:#F3E2BD;
 }
 
+/* ==========================================================================
+   [다듬기 2026-12-22] 큰 글자 휴대폰 · 첫 화면 가격 · 작은 글자 키우기
+   - 이 덩어리를 지우면 모양이 전으로 돌아갑니다.
+     (첫 화면 가격 글, 구역 순서, 수액 카드는 HTML에 따로 있음)
+   ========================================================================== */
+/* 1) 글자를 크게 해 둔 휴대폰에서도 화면 밖으로 밀리지 않게 */
+.main-nav{min-width:0; overflow-x:auto; scrollbar-width:none;}
+.main-nav::-webkit-scrollbar{display:none;}
+.site-header.is-tight .theme-toggle{width:44px; padding:0;}
+.site-header.is-tight .theme-toggle-label{display:none;}
+.site-header.is-tight .main-nav a{padding:0 5px;}
+@media (max-width:899px){
+  .hero-phone{column-gap:14px;}
+  .hero-phone > span[aria-hidden]{display:none;}
+  .bar-numbers{flex-wrap:wrap; column-gap:12px;}
+  .bar-numbers a{padding:0 4px;}
+  .bar-numbers a > span{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
+  .bar-numbers a strong{font-size:16px;}
+  .bar-sep{display:none;}
+}
+
+@media (max-width:389px){
+  .hero-phone > span:first-child{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
+}
+
+/* 3) 첫 화면: 가격 한 칸 + 아래 고정 바 숨기기 */
+.hero-price{
+  display:grid; gap:3px;
+  margin:0 0 16px; padding:10px 14px;
+  border-radius:14px; border:1px solid rgba(255,255,255,.24);
+  background:rgba(20,12,10,.62);
+  color:#fff; text-decoration:none; font-size:15px; font-weight:600; line-height:1.5; letter-spacing:-.02em;
+}
+.hero-price-item{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0 14px;}
+.hero-price-item strong{font-size:17px; font-weight:800; white-space:nowrap;}
+.hero-price-free{
+  margin-top:2px; color:#CFE8DB; font-size:14px; font-weight:700;
+}
+.contact-bar{transition:transform .25s ease, opacity .2s ease;}
+html.bar-auto .contact-bar.is-away{
+  transform:translateY(105%); opacity:0; visibility:hidden;
+  transition:transform .25s ease, opacity .2s ease, visibility 0s .25s;
+}
+@media (max-width:899px){
+  html.bar-auto .hero-inner{padding-bottom:calc(20px + env(safe-area-inset-bottom));}
+}
+@media (max-width:899px) and (max-height:620px){
+  .hero-eyebrow{display:none;}
+}
+@media (min-width:900px){
+  .hero-price{
+    width:fit-content; min-width:330px; margin-bottom:24px; padding:13px 18px;
+    background:#fff; border-color:rgba(140,29,46,.18); color:var(--ink); font-size:16.5px;
+  }
+  .hero-price-item strong{font-size:19px; color:var(--burgundy-deep);}
+  .hero-price-free{color:var(--green);}
+  html[data-theme="dark"] .hero-price-free{color:#B9D6C5;}
+  html.bar-auto .contact-bar.is-away{transform:translate(-50%, 60%);}
+  html[data-theme="dark"] .hero-price{background:#2A2420; border-color:rgba(242,180,187,.3);}
+}
+
+/* 5) 수액 봄 소식 한 칸 */
+.sap-note{margin-top:22px; box-shadow:var(--shadow-sm);}
+.sap-note .product-body h3{font-size:20px;}
+.sap-note .product-desc{margin-bottom:14px;}
+
+/* 6) 14px보다 작던 글자 */
+.badge, .spec dt, .tbd, .video-badge, .video-date, .loc-label, .phone-label,
+.preview-count, .chips-field legend span, .memo-field label span, .lightbox-count, .foot-note, .theme-toggle{font-size:14px;}
+html.is-year-end .xmas-greeting, html.is-year-end .xmas-foot-greeting, html.is-year-end .carol-toggle{font-size:14px;}
+.brand-text small{font-size:13px;}
+@media (max-width:899px){
+  .hero-eyebrow, .eyebrow{font-size:14px;}
+  .hero-phone{font-size:14.5px;}
+  .hero-phone a{font-size:15.5px;}
+  .gallery-cap, .product-note, .price-desc, .inquiry-hint, .contact-note, .notice-card li{font-size:14.5px;}
+  .main-nav a{font-size:14.5px;}
+  .theme-toggle{font-size:14px;}
+}
+@media (min-width:900px){
+  html.is-year-end .xmas-greeting{font-size:14.5px;}
+  .bar-numbers a{font-size:14.5px;}
+}
+
 </style>
 </head>
 <body>
 
-<a class="skip-link" href="#omija">본문으로 건너뛰기</a>
+<a class="skip-link" href="#products">본문으로 건너뛰기</a>
 
 <!-- [HOLIDAY 2026] 은은한 눈송이 (html.is-year-end 일 때만 보임 · pointer-events:none) -->
 <div class="xmas xmas-snow" aria-hidden="true">
@@ -1699,9 +1785,9 @@ html[data-theme="dark"].is-year-end .xmas-foot-greeting{
       <span class="brand-text">가북면 산골<small>오미자 · 수액</small></span>
     </a>
     <nav class="main-nav" aria-label="주요 메뉴">
-      <a href="#omija">오미자</a>
+      <a href="#products">상품·가격</a>
+      <a href="#omija">사진</a>
       <a href="#broadcast">방송 이야기</a>
-      <a href="#sap">수액 안내</a>
       <a href="#inquiry">문의하기</a>
     </nav>
     <button type="button" id="themeToggle" class="theme-toggle" aria-label="화면 밝기 전환: 지금은 어두운 화면, 밝은 화면으로 바꾸기" title="밝은 화면으로 바꾸기">
@@ -1753,6 +1839,12 @@ html[data-theme="dark"].is-year-end .xmas-foot-greeting{
           <span class="hero-hl">직접 키운 오미자</span>
         </h1>
         <p class="hero-sub">KBS 인간극장 · EBS 한국기행에 소개된 그 산골의 정성</p>
+        <!-- 가격을 바꿀 때: 여기, #products의 price-value, 문의 품목 버튼(data-chip·data-pick), 맨 위 og:description을 같이 고치기 -->
+        <a class="hero-price" href="#products">
+          <span class="hero-price-item"><span>오미자청 1.5L × 3병</span> <strong>120,000원</strong></span>
+          <span class="hero-price-item"><span>선물세트 500ml × 2병</span> <strong>50,000원</strong></span>
+          <span class="hero-price-free">두 가지 모두 무료배송</span>
+        </a>
         <div class="hero-cta">
           <a class="btn btn-primary" href="tel:010-9838-3558">
             <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>전화 문의
@@ -1775,6 +1867,87 @@ html[data-theme="dark"].is-year-end .xmas-foot-greeting{
   <div class="xmas xmas-divider xmas-divider--after-hero" aria-hidden="true">
     <span class="xmas-divider-line"></span>
     <svg class="xmas-divider-icon" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg>
+    <span class="xmas-divider-line"></span>
+  </div>
+
+  <!-- ==========================================================================
+       상품 안내 (오미자청 + 수액 안내)
+       ========================================================================== -->
+  <section class="section" id="products" aria-labelledby="h-products">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">상품 안내</p>
+        <h2 id="h-products">오미자청 상품과 가격</h2>
+        <p class="sec-desc">두 구성 모두 무료배송입니다. 원하시는 구성을 고르면 보낼 문자가 바로 만들어져요.</p>
+      </div>
+
+      <!-- 오미자청 (대표) -->
+      <article class="product-card product-card--feature">
+        <div class="product-media">
+          <img src="images/omija-bottle.jpg" alt="‘오미자’ 라벨과 냉장보관 표시가 붙은 유리병" width="960" height="1517" loading="lazy" decoding="async">
+        </div>
+        <div class="product-body">
+          <div class="product-badges">
+            <span class="badge badge-burgundy">대표 상품</span>
+            <span class="badge badge-green">무료배송</span>
+          </div>
+          <h3>오미자청<svg class="xmas xmas-title-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg></h3>
+          <p class="product-desc">갓 딴 생오미자를 정성껏 담았습니다. 냉장보관해 주세요.</p>
+          <dl class="spec">
+            <div><dt>재료</dt><dd>갓 딴 생오미자</dd></div>
+            <div><dt>원산지</dt><dd>국내산</dd></div>
+            <div><dt>보관</dt><dd>냉장보관</dd></div>
+            <div><dt>배송</dt><dd>무료배송</dd></div>
+          </dl>
+          <p class="product-note">아래에서 원하시는 구성을 골라 문자로 문의해 보세요.</p>
+        </div>
+      </article>
+
+      <!-- 오미자청 구성 2가지 -->
+      <div class="price-grid" aria-label="오미자청 구성과 가격">
+        <article class="price-card">
+          <div class="price-head">
+            <span class="price-name">오미자청<svg class="xmas xmas-title-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg></span>
+            <span class="badge badge-green">무료배송</span>
+          </div>
+          <p class="price-size">1.5L × 3병</p>
+          <p class="price-value">120,000<span>원</span></p>
+          <p class="price-desc">1.5L 병 3병으로 구성된 넉넉한 용량입니다.</p>
+          <button type="button" class="btn btn-primary btn-sm price-cta" data-pick="오미자청 1.5L × 3병(12만원)">
+            <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>문자로 문의하기
+          </button>
+        </article>
+
+        <article class="price-card">
+          <div class="price-head">
+            <span class="price-name">오미자청 선물세트<svg class="xmas xmas-title-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg></span>
+            <span class="badge badge-green">무료배송</span>
+          </div>
+          <p class="price-size">500ml × 2병</p>
+          <p class="price-value">50,000<span>원</span></p>
+          <p class="price-desc">500ml 2병으로 구성된 선물세트입니다.</p>
+          <button type="button" class="btn btn-primary btn-sm price-cta" data-pick="선물세트 500ml × 2병(5만원)">
+            <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>문자로 문의하기
+          </button>
+        </article>
+      </div>
+
+      <!-- 수액 봄 소식 (판매가 정해지면 이 카드에 가격과 날짜를 넣기) -->
+      <article class="product-card sap-note" id="sap">
+        <div class="product-body">
+          <span class="badge badge-green">봄 소식</span>
+          <h3>자작나무 · 고로쇠 수액<svg class="xmas xmas-title-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg></h3>
+          <p class="product-desc">수액은 늦겨울에서 봄 사이에만 나옵니다. 판매를 시작하면 이곳에 가격과 날짜를 올리겠습니다.</p>
+          <button type="button" class="btn btn-outline btn-sm product-cta" data-pick="자작나무·고로쇠 수액" aria-label="자작나무·고로쇠 수액 문자로 문의하기">문자로 문의하기</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- [HOLIDAY 2026] 섹션 구분선 -->
+  <div class="xmas xmas-divider xmas-divider--tight" aria-hidden="true">
+    <span class="xmas-divider-line"></span>
+    <svg class="xmas-divider-icon" aria-hidden="true"><use href="#xmas-flake"/></svg>
     <span class="xmas-divider-line"></span>
   </div>
 
@@ -1824,7 +1997,7 @@ html[data-theme="dark"].is-year-end .xmas-foot-greeting{
   <!-- [HOLIDAY 2026] 섹션 구분선 -->
   <div class="xmas xmas-divider xmas-divider--tight" aria-hidden="true">
     <span class="xmas-divider-line"></span>
-    <svg class="xmas-divider-icon" aria-hidden="true"><use href="#xmas-flake"/></svg>
+    <svg class="xmas-divider-icon" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg>
     <span class="xmas-divider-line"></span>
   </div>
 
@@ -1928,111 +2101,6 @@ html[data-theme="dark"].is-year-end .xmas-foot-greeting{
   <!-- [HOLIDAY 2026] 섹션 구분선 -->
   <div class="xmas xmas-divider xmas-divider--tight" aria-hidden="true">
     <span class="xmas-divider-line"></span>
-    <svg class="xmas-divider-icon" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg>
-    <span class="xmas-divider-line"></span>
-  </div>
-
-  <!-- ==========================================================================
-       상품 안내 (오미자청 + 수액 안내)
-       ========================================================================== -->
-  <section class="section" id="products" aria-labelledby="h-products">
-    <div class="container">
-      <div class="sec-head">
-        <p class="eyebrow">상품 안내</p>
-        <h2 id="h-products">정성껏 마련한 오미자와 제철 수액</h2>
-        <p class="sec-desc">오미자청은 두 구성 모두 무료배송입니다. 수액의 판매 시기와 가격은 확인되는 대로 안내드릴게요.</p>
-      </div>
-
-      <!-- 오미자청 (대표) -->
-      <article class="product-card product-card--feature">
-        <div class="product-media">
-          <img src="images/omija-bottle.jpg" alt="‘오미자’ 라벨과 냉장보관 표시가 붙은 유리병" width="960" height="1517" loading="lazy" decoding="async">
-        </div>
-        <div class="product-body">
-          <div class="product-badges">
-            <span class="badge badge-burgundy">대표 상품</span>
-            <span class="badge badge-green">무료배송</span>
-          </div>
-          <h3>오미자청<svg class="xmas xmas-title-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg></h3>
-          <p class="product-desc">갓 딴 생오미자를 정성껏 담았습니다. 냉장보관해 주세요.</p>
-          <dl class="spec">
-            <div><dt>재료</dt><dd>갓 딴 생오미자</dd></div>
-            <div><dt>원산지</dt><dd>국내산</dd></div>
-            <div><dt>보관</dt><dd>냉장보관</dd></div>
-            <div><dt>배송</dt><dd>무료배송</dd></div>
-          </dl>
-          <p class="product-note"><strong>두 구성 모두 무료배송</strong> · 아래에서 원하는 구성을 골라 문자로 문의해 보세요.</p>
-        </div>
-      </article>
-
-      <!-- 오미자청 구성 2가지 -->
-      <div class="price-grid" aria-label="오미자청 구성과 가격">
-        <article class="price-card">
-          <div class="price-head">
-            <span class="price-name">오미자청<svg class="xmas xmas-title-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg></span>
-            <span class="badge badge-green">무료배송</span>
-          </div>
-          <p class="price-size">1.5L × 3병</p>
-          <p class="price-value">120,000<span>원</span></p>
-          <p class="price-desc">1.5L 병 3병으로 구성된 넉넉한 용량입니다.</p>
-          <button type="button" class="btn btn-primary btn-sm price-cta" data-pick="오미자청 1.5L × 3병(12만원)">
-            <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>문자로 문의하기
-          </button>
-        </article>
-
-        <article class="price-card">
-          <div class="price-head">
-            <span class="price-name">오미자청 선물세트<svg class="xmas xmas-title-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg></span>
-            <span class="badge badge-green">무료배송</span>
-          </div>
-          <p class="price-size">500ml × 2병</p>
-          <p class="price-value">50,000<span>원</span></p>
-          <p class="price-desc">500ml 2병으로 구성된 선물세트입니다.</p>
-          <button type="button" class="btn btn-primary btn-sm price-cta" data-pick="선물세트 500ml × 2병(5만원)">
-            <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>문자로 문의하기
-          </button>
-        </article>
-      </div>
-
-      <!-- 수액 안내 -->
-      <h3 class="subhead" id="sap">수액 안내</h3>
-      <p class="subdesc">자작나무 수액과 고로쇠 수액은 제철에 맞춰 준비합니다. 판매 시기와 가격, 배송비는 확인되는 대로 안내드릴게요.</p>
-
-      <div class="sap-grid">
-        <article class="product-card sap-card">
-          <div class="product-media product-media--empty" aria-hidden="true">
-            <svg class="ico"><use href="#i-drop"/></svg>
-            <span>사진 추후 입력</span>
-          </div>
-          <div class="product-body">
-            <span class="badge badge-green">제철 수액</span>
-            <h3>자작나무 수액<svg class="xmas xmas-title-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg></h3>
-            <p class="product-desc">제철에 맞춰 준비하는 자작나무 수액입니다.</p>
-            <p class="sap-tbd"><span class="tbd">판매 시기 · 가격 · 배송 별도 문의</span></p>
-            <button type="button" class="btn btn-outline btn-sm product-cta" data-pick="자작나무·고로쇠 수액" aria-label="자작나무·고로쇠 수액 문자로 문의하기">문자로 문의하기</button>
-          </div>
-        </article>
-
-        <article class="product-card sap-card">
-          <div class="product-media product-media--empty" aria-hidden="true">
-            <svg class="ico"><use href="#i-drop"/></svg>
-            <span>사진 추후 입력</span>
-          </div>
-          <div class="product-body">
-            <span class="badge badge-green">제철 수액</span>
-            <h3>고로쇠 수액<svg class="xmas xmas-title-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg></h3>
-            <p class="product-desc">제철에 맞춰 준비하는 고로쇠 수액입니다.</p>
-            <p class="sap-tbd"><span class="tbd">판매 시기 · 가격 · 배송 별도 문의</span></p>
-            <button type="button" class="btn btn-outline btn-sm product-cta" data-pick="자작나무·고로쇠 수액" aria-label="고로쇠 수액 문자로 문의하기">문자로 문의하기</button>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- [HOLIDAY 2026] 섹션 구분선 -->
-  <div class="xmas xmas-divider xmas-divider--tight" aria-hidden="true">
-    <span class="xmas-divider-line"></span>
     <svg class="xmas-divider-icon" aria-hidden="true"><use href="#xmas-flake"/></svg>
     <span class="xmas-divider-line"></span>
   </div>
@@ -2069,7 +2137,7 @@ html[data-theme="dark"].is-year-end .xmas-foot-greeting{
 
         <div class="memo-field">
           <label for="memo">덧붙일 메모 <span>(선택)</span></label>
-          <textarea id="memo" rows="3" maxlength="200" placeholder="예: 2병 주문하고 싶어요 / 택배가 가능한가요?"></textarea>
+          <textarea id="memo" rows="3" maxlength="200" placeholder="예: 선물세트 2개 주문하고 싶어요 / 언제쯤 받을 수 있나요?"></textarea>
         </div>
 
         <div class="preview-block">
@@ -2165,7 +2233,8 @@ html[data-theme="dark"].is-year-end .xmas-foot-greeting{
             </p>
           </div>
         </div>
-        <div class="loc-row">
+        <!-- 카카오톡 채널이 생기면 hidden을 지우고 주소를 넣기 -->
+        <div class="loc-row" hidden>
           <span class="loc-icon" aria-hidden="true"><svg class="ico"><use href="#i-chat"/></svg></span>
           <div class="loc-body">
             <p class="loc-label">카카오톡 채널</p>
@@ -2179,8 +2248,7 @@ html[data-theme="dark"].is-year-end .xmas-foot-greeting{
         <ul>
           <li>오미자청은 갓 딴 생오미자로 담았으며, 냉장보관해 주세요.</li>
           <li>오미자청 두 구성(1.5L × 3병, 선물세트 500ml × 2병) 모두 무료배송입니다.</li>
-          <li>자작나무 수액과 고로쇠 수액은 제철에 맞춰 준비하며, 판매 시기·가격·배송비는 확인 중입니다.</li>
-          <li>카카오톡 채널은 확정되는 대로 이 페이지에 반영됩니다.</li>
+          <li>자작나무 수액과 고로쇠 수액은 늦겨울에서 봄 사이에 준비합니다.</li>
         </ul>
       </div>
     </div>
@@ -2212,14 +2280,14 @@ html[data-theme="dark"].is-year-end .xmas-foot-greeting{
       <span aria-hidden="true">·</span>
       <a href="tel:010-9063-1037">010-9063-1037</a>
     </p>
-    <p class="foot-note">이 페이지는 확인용 초안입니다. 수액 판매 시기·가격·카카오톡 채널은 확정 후 반영됩니다.</p>
+    <p class="foot-note">상품 구성과 가격은 바뀔 수 있으니, 주문하실 때 전화나 문자로 확인해 주세요.</p>
   </div>
 </footer>
 
 <!-- ==========================================================================
      하단 고정 문의 바
      ========================================================================== -->
-<div class="contact-bar" id="contactBar" role="region" aria-label="빠른 문의">
+<div class="contact-bar is-away" id="contactBar" role="region" aria-label="빠른 문의">
   <div class="contact-bar-inner">
     <div class="bar-numbers">
       <a href="tel:010-9838-3558"><span>문의전화</span><strong>010-9838-3558</strong></a>
@@ -2409,6 +2477,26 @@ html[data-theme="dark"].is-year-end .xmas-foot-greeting{
   window.addEventListener('resize', syncBarHeight);
   window.addEventListener('load', syncBarHeight);
 
+  /* ---------- [다듬기 2026-12-22] 첫 화면의 전화·문자 단추가 보이는 동안에는 아래 고정 바를 숨김 ---------- */
+  var heroCta = document.querySelector('.hero-cta');
+  if (bar && heroCta && doc.classList.contains('bar-auto')) {
+    new IntersectionObserver(function(list){
+      bar.classList.toggle('is-away', list[list.length - 1].isIntersecting);
+    }, { rootMargin: '-' + (header ? header.offsetHeight : 56) + 'px 0px 0px 0px' }).observe(heroCta);
+  }
+
+  /* ---------- [다듬기 2026-12-22] 글자가 커서 메뉴가 넘치면 밝기 단추를 그림만 남김 ---------- */
+  function fitHeader(){
+    var nav = header && header.querySelector('.main-nav');
+    if (!nav) return;
+    header.classList.remove('is-tight');
+    if (nav.scrollWidth > nav.clientWidth + 1) header.classList.add('is-tight');
+  }
+  fitHeader();
+  window.addEventListener('resize', fitHeader);
+  window.addEventListener('load', fitHeader);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeader);
+
   /* ---------- [HOLIDAY 2026] 휴대폰 첫 화면에서는 캐롤 단추를 연말 인사 배지 오른쪽에 둠 (두 번째 전화번호를 가리지 않게) ---------- */
   var greetBadge = document.querySelector('.hero .xmas-greeting');
   if (carolToggle && greetBadge && 'IntersectionObserver' in window) {
@@ -2485,9 +2573,9 @@ html[data-theme="dark"].is-year-end .xmas-foot-greeting{
     return el ? el.getBoundingClientRect().top + window.scrollY : Infinity;
   }
   var spy = [
+    { link: navLinkFor('#products'),  start: document.getElementById('products'),  end: document.getElementById('omija') },
     { link: navLinkFor('#omija'),     start: document.getElementById('omija'),     end: document.getElementById('broadcast') },
-    { link: navLinkFor('#broadcast'), start: document.getElementById('broadcast'), end: document.getElementById('products') },
-    { link: navLinkFor('#sap'),       start: document.getElementById('sap'),       end: document.getElementById('inquiry') },
+    { link: navLinkFor('#broadcast'), start: document.getElementById('broadcast'), end: document.getElementById('inquiry') },
     { link: navLinkFor('#inquiry'),   start: document.getElementById('inquiry'),   end: null }
   ];
   var ticking = false;
