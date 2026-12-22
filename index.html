@@ -1117,11 +1117,205 @@ button{font-family:inherit;}
     transition-duration:.001ms !important;
   }
 }
+
+/* ==========================================================================
+   [HOLIDAY 2026] 크리스마스·연말 장식
+   - html.is-year-end 클래스가 붙어 있을 때만 보입니다. (아래 스크립트가 날짜를 보고 붙임)
+   - 2027-01-01 00:00(한국 시간)이 지나면 스크립트가 이 클래스를 붙이지 않으므로 자동으로 꺼집니다.
+   - 장식을 완전히 지우려면: 이 스타일 블록, HTML의 .xmas 요소들, #xmas-* 심볼,
+     스크립트 맨 위의 [HOLIDAY 2026] 부분만 지우면 원래 모습으로 돌아갑니다.
+   ========================================================================== */
+html.is-year-end{
+  --xmas-gold:#c39a52;
+  --xmas-gold-bright:#e7c57f;
+  --xmas-gold-line:rgba(195,154,82,.46);
+  --xmas-berry:#8c1d2e;
+}
+html:not(.is-year-end) .xmas{display:none !important;}
+
+/* 1) 상단 가랜드 — 솔잎 + 웜 골드 전구 (히어로 맨 위, 장식이라 클릭을 막지 않음) */
+html.is-year-end .xmas-garland{
+  position:absolute; left:0; right:0; top:0; height:52px; z-index:3;
+  pointer-events:none; user-select:none; -webkit-user-select:none;
+}
+html.is-year-end .xmas-garland > svg{display:block; width:100%; height:100%;}
+html.is-year-end .xmas-garland::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:
+    radial-gradient(circle at 28.0px 20.5px, rgba(255,242,205,.95) 0 1.4px, rgba(255,222,150,0) 6px),
+    radial-gradient(circle at 64.0px 28.4px, rgba(255,242,205,.95) 0 1.4px, rgba(255,222,150,0) 6px),
+    radial-gradient(circle at 100.0px 31.1px, rgba(255,242,205,.95) 0 1.4px, rgba(255,222,150,0) 6px),
+    radial-gradient(circle at 136.0px 28.4px, rgba(255,242,205,.95) 0 1.4px, rgba(255,222,150,0) 6px),
+    radial-gradient(circle at 172.0px 20.5px, rgba(255,242,205,.95) 0 1.4px, rgba(255,222,150,0) 6px);
+  background-size:200px 52px; background-repeat:repeat-x; background-position:0 0;
+  mix-blend-mode:screen; opacity:.55;
+  animation:xmasTwinkle 3.8s ease-in-out infinite alternate;
+}
+@keyframes xmasTwinkle{from{opacity:.25;} to{opacity:.85;}}
+
+/* 헤더 아래 얇은 골드 실 */
+html.is-year-end .site-header{border-bottom-color:var(--xmas-gold-line);}
+html.is-year-end .site-header::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; pointer-events:none;
+  background:linear-gradient(90deg, rgba(195,154,82,0) 0%, rgba(195,154,82,.85) 18%, rgba(140,29,46,.55) 50%, rgba(195,154,82,.85) 82%, rgba(195,154,82,0) 100%);
+  opacity:.85;
+}
+
+/* 연말 인사 배지 */
+html.is-year-end .xmas-greeting{
+  display:flex; width:fit-content; align-items:center; gap:6px;
+  margin:0 0 10px; padding:4px 13px 4px 6px;
+  border-radius:999px;
+  background:rgba(30,18,14,.5);
+  border:1px solid rgba(240,210,150,.52);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  color:#fcefcf; font-size:13.5px; font-weight:700; letter-spacing:-.01em; line-height:1.35;
+  text-shadow:0 1px 8px rgba(0,0,0,.25);
+}
+html.is-year-end .xmas-greeting-ico{width:22px; height:22px; display:block; flex:none;}
+
+/* 2) 은은한 눈송이 (fixed, 클릭 통과) */
+html.is-year-end .xmas-snow{
+  --flake:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.9%22%20stroke-linecap=%22round%22%3E%3Cpath%20d=%22M12.00%202.00L12.00%2022.00M20.66%207.00L3.34%2017.00M20.66%2017.00L3.34%207.00%22/%3E%3Cpath%20d=%22M12.00%206.80L9.21%204.85M12.00%206.80L14.79%204.85M12.00%204.00L10.03%202.62M12.00%204.00L13.97%202.62M16.50%209.40L16.80%206.01M16.50%209.40L19.58%2010.84M18.93%208.00L19.14%205.61M18.93%208.00L21.10%209.01M16.50%2014.60L19.58%2013.16M16.50%2014.60L16.80%2017.99M18.93%2016.00L21.10%2014.99M18.93%2016.00L19.14%2018.39M12.00%2017.20L14.79%2019.15M12.00%2017.20L9.21%2019.15M12.00%2020.00L13.97%2021.38M12.00%2020.00L10.03%2021.38M7.50%2014.60L7.20%2017.99M7.50%2014.60L4.42%2013.16M5.07%2016.00L4.86%2018.39M5.07%2016.00L2.90%2014.99M7.50%209.40L4.42%2010.84M7.50%209.40L7.20%206.01M5.07%208.00L2.90%209.01M5.07%208.00L4.86%205.61%22%20stroke-width=%221.6%22/%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%221.4%22%20fill=%22%23000%22%20stroke=%22none%22/%3E%3C/svg%3E");
+  position:fixed; inset:0; z-index:440; overflow:hidden; pointer-events:none;
+}
+html.is-year-end .xmas-flake{
+  position:absolute; top:0; left:var(--x,50%);
+  width:var(--s,12px); height:var(--s,12px);
+  background:var(--c, rgba(255,255,255,.92));
+  -webkit-mask:var(--flake) center / contain no-repeat;
+  mask:var(--flake) center / contain no-repeat;
+  opacity:0; pointer-events:none;
+  animation:xmasFall var(--d,20s) linear var(--dl,0s) infinite;
+  will-change:transform, opacity;
+}
+html.is-year-end .xmas-flake--white{filter:drop-shadow(0 0 1.5px rgba(150,120,70,.5));}
+html.is-year-end .xmas-flake--gold{--c:#e7c57f; filter:drop-shadow(0 0 2px rgba(195,154,82,.55));}
+@keyframes xmasFall{
+  0%{transform:translate3d(0,-12vh,0) rotate(0deg); opacity:0;}
+  10%{opacity:var(--o,.5);}
+  86%{opacity:var(--o,.5);}
+  100%{transform:translate3d(var(--dx,18px), 110vh, 0) rotate(200deg); opacity:0;}
+}
+
+/* 3) 섹션 구분선 — 골드·버건디 실 + 홀리/눈결정 메달 */
+html.is-year-end .xmas-divider{
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  max-width:1120px; margin:0 auto; padding:0 20px; height:34px;
+}
+html.is-year-end .xmas-divider--tight{margin-top:-18px;}
+html.is-year-end .xmas-divider--after-hero{margin-top:16px;}
+html.is-year-end .xmas-divider-line{
+  flex:1 1 auto; min-width:24px; height:1px; border-radius:1px;
+  background:linear-gradient(90deg, rgba(195,154,82,0) 0%, var(--xmas-gold) 58%, rgba(140,29,46,.6) 100%);
+}
+html.is-year-end .xmas-divider-line:last-child{
+  background:linear-gradient(270deg, rgba(195,154,82,0) 0%, var(--xmas-gold) 58%, rgba(140,29,46,.6) 100%);
+}
+html.is-year-end .xmas-divider-icon{
+  flex:none; width:34px; height:34px; padding:4px; display:block;
+  border-radius:50%; background:#fffaf2; border:1px solid var(--xmas-gold-line);
+  box-shadow:0 2px 8px rgba(140,90,30,.10);
+  color:var(--xmas-gold);
+}
+
+/* 4) 상품·문의 카드 — 은은한 골드 테두리와 홀리 포인트 */
+html.is-year-end .video-card,
+html.is-year-end .product-card,
+html.is-year-end .price-card,
+html.is-year-end .inquiry-card,
+html.is-year-end .contact-card,
+html.is-year-end .loc-card{border-color:var(--xmas-gold-line);}
+html.is-year-end .product-card,
+html.is-year-end .inquiry-card,
+html.is-year-end .contact-card{box-shadow:var(--shadow-md), 0 0 0 1px rgba(195,154,82,.16);}
+html.is-year-end .price-card{box-shadow:var(--shadow-sm), 0 0 0 1px rgba(195,154,82,.18); position:relative; overflow:hidden;}
+html.is-year-end .price-card::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:4px;
+  background:linear-gradient(90deg, rgba(231,197,127,0) 0%, var(--xmas-gold-bright) 22%, var(--xmas-berry) 50%, var(--xmas-gold-bright) 78%, rgba(231,197,127,0) 100%);
+  opacity:.92;
+}
+html.is-year-end .product-card--feature,
+html.is-year-end .inquiry-card,
+html.is-year-end .contact-card{position:relative;}
+html.is-year-end .product-card--feature::after,
+html.is-year-end .inquiry-card::after,
+html.is-year-end .contact-card::after{
+  content:""; position:absolute; z-index:2; pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2056%2056%22%3E%3Ccircle%20cx=%2228%22%20cy=%2228%22%20r=%2226%22%20fill=%22%23fffaf2%22%20stroke=%22%23c39a52%22%20stroke-width=%221.5%22/%3E%3Ccircle%20cx=%2228%22%20cy=%2228%22%20r=%2222.2%22%20fill=%22none%22%20stroke=%22%23e0c48c%22%20stroke-width=%22.8%22%20stroke-dasharray=%221.6%202.6%22/%3E%3Cg%20transform=%22translate%2810.5%209.5%29%20scale%280.73%29%22%3E%3Cpath%20d=%22M24.00%2040.00%20C30.30%2033.61%2029.80%2014.44%2024.00%204.50%20C18.20%2014.44%2017.70%2033.61%2024.00%2040.00%20Z%22%20fill=%22%232c4a3e%22/%3E%3Cpath%20d=%22M24.00%2035.74%20L24.00%208.76%22%20fill=%22none%22%20stroke=%22%239dbfae%22%20stroke-width=%22.7%22%20stroke-linecap=%22round%22%20opacity=%22.55%22/%3E%3Cpath%20d=%22M24.00%2040.00%20C24.98%2032.34%2014.64%2019.37%205.50%2015.50%20C6.72%2025.35%2016.36%2038.84%2024.00%2040.00%20Z%22%20fill=%22%2338614f%22/%3E%3Cpath%20d=%22M21.78%2037.06%20L7.72%2018.44%22%20fill=%22none%22%20stroke=%22%239dbfae%22%20stroke-width=%22.7%22%20stroke-linecap=%22round%22%20opacity=%22.55%22/%3E%3Cpath%20d=%22M24.00%2040.00%20C31.64%2038.84%2041.28%2025.35%2042.50%2015.50%20C33.36%2019.37%2023.02%2032.34%2024.00%2040.00%20Z%22%20fill=%22%232c4a3e%22/%3E%3Cpath%20d=%22M26.22%2037.06%20L40.28%2018.44%22%20fill=%22none%22%20stroke=%22%239dbfae%22%20stroke-width=%22.7%22%20stroke-linecap=%22round%22%20opacity=%22.55%22/%3E%3Cpath%20d=%22M22.50%2039.00%20C24.00%2032.48%2018.06%2016.65%2012.00%209.50%20C11.82%2018.87%2017.22%2034.90%2022.50%2039.00%20Z%22%20fill=%22%23223a31%22/%3E%3Cpath%20d=%22M21.24%2035.46%20L13.26%2013.04%22%20fill=%22none%22%20stroke=%22%239dbfae%22%20stroke-width=%22.7%22%20stroke-linecap=%22round%22%20opacity=%22.55%22/%3E%3Cpath%20d=%22M25.50%2039.00%20C30.78%2034.90%2036.18%2018.87%2036.00%209.50%20C29.94%2016.65%2024.00%2032.48%2025.50%2039.00%20Z%22%20fill=%22%2338614f%22/%3E%3Cpath%20d=%22M26.76%2035.46%20L34.74%2013.04%22%20fill=%22none%22%20stroke=%22%239dbfae%22%20stroke-width=%22.7%22%20stroke-linecap=%22round%22%20opacity=%22.55%22/%3E%3Ccircle%20cx=%2224%22%20cy=%2237.5%22%20r=%223.5%22%20fill=%22%238c1d2e%22/%3E%3Ccircle%20cx=%2218%22%20cy=%2241%22%20r=%222.9%22%20fill=%22%23a3263a%22/%3E%3Ccircle%20cx=%2230%22%20cy=%2241%22%20r=%222.9%22%20fill=%22%236e1422%22/%3E%3Cpath%20d=%22M36.5%204.5l1.35%203.9%203.9%201.35-3.9%201.35-1.35%203.9-1.35-3.9-3.9-1.35%203.9-1.35z%22%20fill=%22%23d9b36a%22/%3E%3Cpath%20d=%22M8.5%2030l.85%202.35%202.35.85-2.35.85-.85%202.35-.85-2.35-2.35-.85%202.35-.85z%22%20fill=%22%23e7c57f%22/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  filter:drop-shadow(0 3px 6px rgba(60,34,18,.16));
+}
+html.is-year-end .product-card--feature::after{top:10px; right:10px; width:46px; height:46px;}
+html.is-year-end .inquiry-card::after,
+html.is-year-end .contact-card::after{top:-14px; right:14px; width:52px; height:52px;}
+
+/* 카드 제목 옆 작은 홀리 */
+html.is-year-end .xmas-title-ico{
+  display:inline-block; vertical-align:-.15em;
+  width:.84em; height:.84em; margin-left:.3em;
+  filter:drop-shadow(0 1px 2px rgba(60,34,18,.14));
+}
+
+/* 5) 방송 섹션·푸터 골드 실 */
+html.is-year-end .sec-broadcast::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:1px; pointer-events:none;
+  background:linear-gradient(90deg, rgba(231,197,127,0) 0%, rgba(231,197,127,.7) 28%, rgba(231,197,127,.7) 72%, rgba(231,197,127,0) 100%);
+}
+html.is-year-end .site-footer{
+  border-top:1px solid var(--xmas-gold-line);
+  background:linear-gradient(180deg, #223a31 0%, #1b2f27 100%);
+}
+html.is-year-end .xmas-foot-greeting{
+  display:flex; width:fit-content; align-items:center; gap:6px;
+  margin:0 0 12px; padding:4px 13px 4px 6px;
+  border-radius:999px; border:1px solid rgba(231,197,127,.4);
+  background:rgba(255,255,255,.06);
+  color:#f3e2bd; font-size:13.5px; font-weight:700; letter-spacing:-.01em; line-height:1.35;
+}
+
+@media (min-width:900px){
+  html.is-year-end .xmas-garland{height:60px;}
+  html.is-year-end .xmas-greeting{
+    background:#fff; border-color:rgba(195,154,82,.55);
+    color:var(--burgundy-deep); box-shadow:var(--shadow-sm);
+    text-shadow:none; font-size:14.5px; padding:5px 15px 5px 7px; margin-bottom:12px;
+  }
+  html.is-year-end .xmas-greeting-ico{width:24px; height:24px;}
+  html.is-year-end .xmas-divider{height:42px; padding:0 32px; gap:12px;}
+  html.is-year-end .xmas-divider--tight{margin-top:-30px;}
+  html.is-year-end .xmas-divider--after-hero{margin-top:22px;}
+  html.is-year-end .xmas-divider-icon{width:40px; height:40px; padding:5px;}
+  html.is-year-end .product-card--feature::after{width:56px; height:56px; top:12px; right:12px;}
+  html.is-year-end .inquiry-card::after,
+  html.is-year-end .contact-card::after{width:60px; height:60px; top:-18px; right:22px;}
+}
+@media (prefers-reduced-motion: reduce){
+  html.is-year-end .xmas-flake{display:none;}
+  html.is-year-end .xmas-garland::after{animation:none; opacity:.5;}
+}
 </style>
 </head>
 <body>
 
 <a class="skip-link" href="#omija">본문으로 건너뛰기</a>
+
+<!-- [HOLIDAY 2026] 은은한 눈송이 (html.is-year-end 일 때만 보임 · pointer-events:none) -->
+<div class="xmas xmas-snow" aria-hidden="true">
+  <span class="xmas-flake xmas-flake--white" style="--x:4%;--s:12px;--d:22s;--dl:-4s;--dx:18px;--o:.5"></span>
+  <span class="xmas-flake xmas-flake--white" style="--x:10%;--s:9px;--d:26s;--dl:-15s;--dx:-14px;--o:.42"></span>
+  <span class="xmas-flake xmas-flake--gold" style="--x:16%;--s:14px;--d:19s;--dl:-9s;--dx:22px;--o:.5"></span>
+  <span class="xmas-flake xmas-flake--white" style="--x:23%;--s:10px;--d:24s;--dl:-20s;--dx:16px;--o:.45"></span>
+  <span class="xmas-flake xmas-flake--white" style="--x:30%;--s:15px;--d:17s;--dl:-2s;--dx:-20px;--o:.48"></span>
+  <span class="xmas-flake xmas-flake--white" style="--x:38%;--s:11px;--d:23s;--dl:-12s;--dx:24px;--o:.42"></span>
+  <span class="xmas-flake xmas-flake--white" style="--x:45%;--s:9px;--d:27s;--dl:-22s;--dx:-12px;--o:.4"></span>
+  <span class="xmas-flake xmas-flake--gold" style="--x:53%;--s:14px;--d:20s;--dl:-7s;--dx:20px;--o:.45"></span>
+  <span class="xmas-flake xmas-flake--white" style="--x:60%;--s:10px;--d:25s;--dl:-17s;--dx:-16px;--o:.42"></span>
+  <span class="xmas-flake xmas-flake--white" style="--x:68%;--s:12px;--d:21s;--dl:-5s;--dx:22px;--o:.5"></span>
+  <span class="xmas-flake xmas-flake--white" style="--x:75%;--s:9px;--d:26s;--dl:-13s;--dx:-18px;--o:.4"></span>
+  <span class="xmas-flake xmas-flake--white" style="--x:82%;--s:13px;--d:18s;--dl:-10s;--dx:16px;--o:.45"></span>
+  <span class="xmas-flake xmas-flake--gold" style="--x:88%;--s:10px;--d:24s;--dl:-19s;--dx:-14px;--o:.42"></span>
+  <span class="xmas-flake xmas-flake--white" style="--x:95%;--s:12px;--d:22s;--dl:-3s;--dx:20px;--o:.48"></span>
+</div>
 
 <!-- SVG 아이콘 모음 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1164,6 +1358,9 @@ button{font-family:inherit;}
     <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
     </symbol>
+    <!-- [HOLIDAY 2026] 크리스마스 장식용 심볼 -->
+    <symbol id="xmas-holly-sprig" viewBox="0 0 48 48"><path d="M24.00 40.00 C30.30 33.61 29.80 14.44 24.00 4.50 C18.20 14.44 17.70 33.61 24.00 40.00 Z" fill="#2c4a3e"/><path d="M24.00 35.74 L24.00 8.76" fill="none" stroke="#9dbfae" stroke-width=".7" stroke-linecap="round" opacity=".55"/><path d="M24.00 40.00 C24.98 32.34 14.64 19.37 5.50 15.50 C6.72 25.35 16.36 38.84 24.00 40.00 Z" fill="#38614f"/><path d="M21.78 37.06 L7.72 18.44" fill="none" stroke="#9dbfae" stroke-width=".7" stroke-linecap="round" opacity=".55"/><path d="M24.00 40.00 C31.64 38.84 41.28 25.35 42.50 15.50 C33.36 19.37 23.02 32.34 24.00 40.00 Z" fill="#2c4a3e"/><path d="M26.22 37.06 L40.28 18.44" fill="none" stroke="#9dbfae" stroke-width=".7" stroke-linecap="round" opacity=".55"/><path d="M22.50 39.00 C24.00 32.48 18.06 16.65 12.00 9.50 C11.82 18.87 17.22 34.90 22.50 39.00 Z" fill="#223a31"/><path d="M21.24 35.46 L13.26 13.04" fill="none" stroke="#9dbfae" stroke-width=".7" stroke-linecap="round" opacity=".55"/><path d="M25.50 39.00 C30.78 34.90 36.18 18.87 36.00 9.50 C29.94 16.65 24.00 32.48 25.50 39.00 Z" fill="#38614f"/><path d="M26.76 35.46 L34.74 13.04" fill="none" stroke="#9dbfae" stroke-width=".7" stroke-linecap="round" opacity=".55"/><circle cx="24" cy="37.5" r="3.5" fill="#8c1d2e"/><circle cx="22.8" cy="36.3" r="1.05" fill="#d97a86" opacity=".75"/><circle cx="18" cy="41" r="2.9" fill="#a3263a"/><circle cx="17" cy="40" r=".85" fill="#e2939d" opacity=".7"/><circle cx="30" cy="41" r="2.9" fill="#6e1422"/><circle cx="29" cy="40" r=".85" fill="#d97a86" opacity=".65"/><path d="M36.5 4.5l1.35 3.9 3.9 1.35-3.9 1.35-1.35 3.9-1.35-3.9-3.9-1.35 3.9-1.35z" fill="#d9b36a"/><path d="M8.5 30l.85 2.35 2.35.85-2.35.85-.85 2.35-.85-2.35-2.35-.85 2.35-.85z" fill="#e7c57f" opacity=".9"/><path d="M22.5 41.5c1.2 1.6 2.4 2 3.6.2" fill="none" stroke="#d9b36a" stroke-width="1.3" stroke-linecap="round" opacity=".85"/></symbol>
+    <symbol id="xmas-flake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12.00 2.00L12.00 22.00M20.66 7.00L3.34 17.00M20.66 17.00L3.34 7.00"/><path d="M12.00 6.80L9.21 4.85M12.00 6.80L14.79 4.85M12.00 4.00L10.03 2.62M12.00 4.00L13.97 2.62M16.50 9.40L16.80 6.01M16.50 9.40L19.58 10.84M18.93 8.00L19.14 5.61M18.93 8.00L21.10 9.01M16.50 14.60L19.58 13.16M16.50 14.60L16.80 17.99M18.93 16.00L21.10 14.99M18.93 16.00L19.14 18.39M12.00 17.20L14.79 19.15M12.00 17.20L9.21 19.15M12.00 20.00L13.97 21.38M12.00 20.00L10.03 21.38M7.50 14.60L7.20 17.99M7.50 14.60L4.42 13.16M5.07 16.00L4.86 18.39M5.07 16.00L2.90 14.99M7.50 9.40L4.42 10.84M7.50 9.40L7.20 6.01M5.07 8.00L2.90 9.01M5.07 8.00L4.86 5.61" stroke-width="1.45"/><circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/></symbol>
   </defs>
 </svg>
 
@@ -1193,12 +1390,37 @@ button{font-family:inherit;}
        히어로
        ========================================================================== -->
   <section class="hero" id="top" aria-label="소개">
+    <!-- [HOLIDAY 2026] 상단 솔잎·웜 골드 전구 가랜드 (html.is-year-end 일 때만 보임) -->
+    <div class="xmas xmas-garland" aria-hidden="true">
+      <svg width="100%" height="100%" focusable="false" aria-hidden="true">
+        <defs>
+          <linearGradient id="xg-bulb" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffbea"/>
+            <stop offset=".45" stop-color="#f6d587"/>
+            <stop offset="1" stop-color="#c8903a"/>
+          </linearGradient>
+          <radialGradient id="xg-glow">
+            <stop offset="0" stop-color="#ffdc90" stop-opacity=".6"/>
+            <stop offset="1" stop-color="#ffdc90" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="xg-swag" width="200" height="52" patternUnits="userSpaceOnUse">
+            <path d="M0 3 Q100 44 200 3" fill="none" stroke="#1c3029" stroke-width="2.8" stroke-linecap="round"/><path d="M7.0 5.8L15.4 4.1M7.0 5.8L12.2 12.6M13.0 8.0L21.5 6.5M13.0 8.0L17.5 15.3M19.0 10.0L27.4 8.3M19.0 10.0L25.1 16.1M25.0 12.0L33.1 9.0M25.0 12.0L31.2 18.0M31.0 13.7L39.5 12.3M31.0 13.7L36.4 20.4M37.0 15.4L44.9 12.0M37.0 15.4L42.8 21.7M43.0 16.8L50.8 13.1M43.0 16.8L49.0 23.0M49.0 18.2L56.9 14.7M49.0 18.2L55.6 23.7M55.0 19.3L63.0 16.3M55.0 19.3L62.0 24.4M61.0 20.4L69.2 17.8M61.0 20.4L67.3 26.2M67.0 21.3L74.5 17.0M67.0 21.3L73.0 27.4M73.0 22.0L80.7 18.1M73.0 22.0L79.9 27.1M79.0 22.6L86.2 17.9M79.0 22.6L86.0 27.6M85.0 23.0L92.0 18.1M85.0 23.0L91.5 28.6M91.0 23.3L98.6 19.3M91.0 23.3L97.7 28.7M97.0 23.5L104.5 19.4M97.0 23.5L103.8 28.8M103.0 23.5L110.7 19.7M103.0 23.5L110.5 27.7M109.0 23.3L116.5 19.1M109.0 23.3L116.5 27.5M115.0 23.0L122.6 18.9M115.0 23.0L122.8 26.7M121.0 22.6L128.2 18.0M121.0 22.6L128.2 27.2M127.0 22.0L133.3 16.2M127.0 22.0L135.0 25.2M133.0 21.3L140.0 16.3M133.0 21.3L140.9 24.6M139.0 20.4L145.4 14.6M139.0 20.4L147.1 23.3M145.0 19.3L151.6 13.9M145.0 19.3L152.7 23.1M151.0 18.2L156.5 11.6M151.0 18.2L159.1 21.1M157.0 16.8L163.1 10.8M157.0 16.8L165.0 19.9M163.0 15.4L169.0 9.2M163.0 15.4L170.9 18.7M169.0 13.7L174.9 7.5M169.0 13.7L177.1 16.7M175.0 12.0L180.8 5.6M175.0 12.0L183.2 14.6M181.0 10.0L186.2 3.2M181.0 10.0L189.3 12.5M187.0 8.0L192.4 1.3M187.0 8.0L195.5 9.6M193.0 5.8L197.9 -1.3M193.0 5.8L201.2 8.4" stroke="#2c4a3e" stroke-width="1.9" stroke-linecap="round" fill="none"/><path d="M7.0 5.8L6.0 0.3M7.0 5.8L3.0 9.7M13.0 8.0L12.2 2.4M13.0 8.0L8.7 11.6M19.0 10.0L17.8 4.6M19.0 10.0L15.8 14.7M25.0 12.0L25.2 6.4M25.0 12.0L20.9 15.8M31.0 13.7L30.8 8.1M31.0 13.7L27.6 18.2M37.0 15.4L36.2 9.8M37.0 15.4L34.2 20.2M43.0 16.8L41.9 11.4M43.0 16.8L39.2 20.9M49.0 18.2L48.6 12.6M49.0 18.2L45.4 22.4M55.0 19.3L52.8 14.2M55.0 19.3L52.6 24.4M61.0 20.4L60.4 14.8M61.0 20.4L57.5 24.8M67.0 21.3L64.6 16.2M67.0 21.3L63.4 25.5M73.0 22.0L70.6 17.0M73.0 22.0L70.2 26.8M79.0 22.6L77.4 17.2M79.0 22.6L75.9 27.3M85.0 23.0L83.5 17.6M85.0 23.0L83.0 28.3M91.0 23.3L88.8 18.2M91.0 23.3L88.9 28.5M97.0 23.5L95.2 18.2M97.0 23.5L94.6 28.6M103.0 23.5L101.2 18.2M103.0 23.5L100.2 28.3M109.0 23.3L105.7 18.8M109.0 23.3L107.2 28.6M115.0 23.0L112.1 18.3M115.0 23.0L113.7 28.5M121.0 22.6L117.5 18.2M121.0 22.6L119.0 27.8M127.0 22.0L124.0 17.3M127.0 22.0L125.8 27.5M133.0 21.3L130.1 16.5M133.0 21.3L130.8 26.4M139.0 20.4L136.1 15.6M139.0 20.4L137.2 25.7M145.0 19.3L142.1 14.5M145.0 19.3L143.2 24.6M151.0 18.2L147.2 14.1M151.0 18.2L149.1 23.4M157.0 16.8L154.0 12.1M157.0 16.8L155.9 22.3M163.0 15.4L160.1 10.6M163.0 15.4L162.6 21.0M169.0 13.7L164.7 10.2M169.0 13.7L168.5 19.3M175.0 12.0L170.7 8.4M175.0 12.0L175.1 17.6M181.0 10.0L177.9 5.4M181.0 10.0L179.7 15.5M187.0 8.0L183.5 3.6M187.0 8.0L186.5 13.6M193.0 5.8L188.7 2.1M193.0 5.8L192.7 11.4" stroke="#3d6353" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M7.0 5.8L11.3 4.8M19.0 10.0L23.5 9.4M31.0 13.7L34.7 18.3M43.0 16.8L47.4 20.9M55.0 19.3L59.2 22.4M67.0 21.3L71.7 19.3M79.0 22.6L83.6 26.6M91.0 23.3L94.4 26.1M103.0 23.5L107.1 25.9M115.0 23.0L120.3 25.0M127.0 22.0L131.2 18.7M139.0 20.4L142.7 17.8M151.0 18.2L154.6 14.0M163.0 15.4L168.5 16.8M175.0 12.0L180.1 12.8M187.0 8.0L191.2 8.9" stroke="#6b9480" stroke-width="1.05" stroke-linecap="round" fill="none" opacity=".85"/><path d="M0 3 Q100 44 200 3" fill="none" stroke="#c9a45c" stroke-width="1.25" opacity=".9"/><path d="M0 2.2 Q100 43.2 200 2.2" fill="none" stroke="#f2dca8" stroke-width=".5" opacity=".55" stroke-dasharray="1.5 4.5"/><circle cx="28.0" cy="20.5" r="11.5" fill="url(#xg-glow)"/><line x1="28.0" y1="12.9" x2="28.0" y2="16.4" stroke="#4a3520" stroke-width="1"/><rect x="25.9" y="14.4" width="4.2" height="3.1" rx="1" fill="#8a6428"/><ellipse cx="28.0" cy="20.5" rx="3.4" ry="4.45" fill="url(#xg-bulb)" stroke="#b3802e" stroke-width=".55"/><circle cx="26.9" cy="19.0" r="0.82" fill="#fffbe9" opacity=".92"/><circle cx="64.0" cy="28.4" r="11.5" fill="url(#xg-glow)"/><line x1="64.0" y1="20.8" x2="64.0" y2="23.9" stroke="#4a3520" stroke-width="1"/><rect x="61.9" y="21.9" width="4.2" height="3.1" rx="1" fill="#8a6428"/><ellipse cx="64.0" cy="28.4" rx="3.9" ry="4.95" fill="url(#xg-bulb)" stroke="#b3802e" stroke-width=".55"/><circle cx="62.9" cy="26.9" r="0.94" fill="#fffbe9" opacity=".92"/><circle cx="100.0" cy="31.1" r="13.5" fill="url(#xg-glow)"/><line x1="100.0" y1="23.5" x2="100.0" y2="26.1" stroke="#4a3520" stroke-width="1"/><rect x="97.9" y="24.1" width="4.2" height="3.1" rx="1" fill="#8a6428"/><ellipse cx="100.0" cy="31.1" rx="4.3" ry="5.35" fill="url(#xg-bulb)" stroke="#b3802e" stroke-width=".55"/><circle cx="98.9" cy="29.6" r="1.03" fill="#fffbe9" opacity=".92"/><circle cx="136.0" cy="28.4" r="11.5" fill="url(#xg-glow)"/><line x1="136.0" y1="20.8" x2="136.0" y2="23.9" stroke="#4a3520" stroke-width="1"/><rect x="133.9" y="21.9" width="4.2" height="3.1" rx="1" fill="#8a6428"/><ellipse cx="136.0" cy="28.4" rx="3.9" ry="4.95" fill="url(#xg-bulb)" stroke="#b3802e" stroke-width=".55"/><circle cx="134.9" cy="26.9" r="0.94" fill="#fffbe9" opacity=".92"/><circle cx="172.0" cy="20.5" r="11.5" fill="url(#xg-glow)"/><line x1="172.0" y1="12.9" x2="172.0" y2="16.4" stroke="#4a3520" stroke-width="1"/><rect x="169.9" y="14.4" width="4.2" height="3.1" rx="1" fill="#8a6428"/><ellipse cx="172.0" cy="20.5" rx="3.4" ry="4.45" fill="url(#xg-bulb)" stroke="#b3802e" stroke-width=".55"/><circle cx="170.9" cy="19.0" r="0.82" fill="#fffbe9" opacity=".92"/><path d="M0.0 4.5L3.8 -2.0M0.0 4.5L5.7 1.4M0.0 4.5L5.7 7.6M0.0 4.5L3.8 11.0M0.0 4.5L-2.7 9.3M0.0 4.5L-2.8 -0.3M0.0 4.5L-5.0 4.5" stroke="#223a31" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="0" cy="3.0" r="2.5" fill="url(#xg-bulb)" stroke="#a9782b" stroke-width=".5"/><path d="M200.0 4.5L203.8 -2.0M200.0 4.5L205.7 1.4M200.0 4.5L205.7 7.6M200.0 4.5L203.8 11.0M200.0 4.5L197.2 9.3M200.0 4.5L197.2 -0.3M200.0 4.5L195.0 4.5" stroke="#223a31" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="200" cy="3.0" r="2.5" fill="url(#xg-bulb)" stroke="#a9782b" stroke-width=".5"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#xg-swag)"/>
+      </svg>
+    </div>
     <div class="hero-inner">
       <div class="hero-media">
         <img src="images/omija-hero.jpg" alt="눈 덮인 거창 산을 배경으로 와인잔에 담긴 붉은 오미자" width="960" height="1280" fetchpriority="high" decoding="async">
       </div>
       <div class="hero-copy">
         <p class="hero-eyebrow">경남 거창군 가북면</p>
+        <!-- [HOLIDAY 2026] 연말 인사 배지 -->
+        <p class="xmas xmas-greeting">
+          <svg class="xmas-greeting-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg>
+          <span>따뜻한 연말 보내세요</span>
+        </p>
         <h1>
           <span class="h1-lead">거창 가북면 산골에서</span>
           <span class="hero-hl">직접 키운 오미자</span>
@@ -1221,6 +1443,13 @@ button{font-family:inherit;}
       </div>
     </div>
   </section>
+
+  <!-- [HOLIDAY 2026] 섹션 구분선 -->
+  <div class="xmas xmas-divider xmas-divider--after-hero" aria-hidden="true">
+    <span class="xmas-divider-line"></span>
+    <svg class="xmas-divider-icon" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg>
+    <span class="xmas-divider-line"></span>
+  </div>
 
   <!-- ==========================================================================
        오미자 사진 갤러리
@@ -1264,6 +1493,13 @@ button{font-family:inherit;}
       </div>
     </div>
   </section>
+
+  <!-- [HOLIDAY 2026] 섹션 구분선 -->
+  <div class="xmas xmas-divider xmas-divider--tight" aria-hidden="true">
+    <span class="xmas-divider-line"></span>
+    <svg class="xmas-divider-icon" aria-hidden="true"><use href="#xmas-flake"/></svg>
+    <span class="xmas-divider-line"></span>
+  </div>
 
   <!-- ==========================================================================
        방송에 소개된 이야기 (YouTube 2편)
@@ -1322,6 +1558,13 @@ button{font-family:inherit;}
     </div>
   </section>
 
+  <!-- [HOLIDAY 2026] 섹션 구분선 -->
+  <div class="xmas xmas-divider xmas-divider--tight" aria-hidden="true">
+    <span class="xmas-divider-line"></span>
+    <svg class="xmas-divider-icon" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg>
+    <span class="xmas-divider-line"></span>
+  </div>
+
   <!-- ==========================================================================
        상품 안내 (오미자청 + 수액 안내)
        ========================================================================== -->
@@ -1343,7 +1586,7 @@ button{font-family:inherit;}
             <span class="badge badge-burgundy">대표 상품</span>
             <span class="badge badge-green">무료배송</span>
           </div>
-          <h3>오미자청</h3>
+          <h3>오미자청<svg class="xmas xmas-title-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg></h3>
           <p class="product-desc">갓 딴 생오미자를 정성껏 담았습니다. 냉장보관해 주세요.</p>
           <dl class="spec">
             <div><dt>재료</dt><dd>갓 딴 생오미자</dd></div>
@@ -1359,7 +1602,7 @@ button{font-family:inherit;}
       <div class="price-grid" aria-label="오미자청 구성과 가격">
         <article class="price-card">
           <div class="price-head">
-            <span class="price-name">오미자청</span>
+            <span class="price-name">오미자청<svg class="xmas xmas-title-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg></span>
             <span class="badge badge-green">무료배송</span>
           </div>
           <p class="price-size">1.5L × 3병</p>
@@ -1372,7 +1615,7 @@ button{font-family:inherit;}
 
         <article class="price-card">
           <div class="price-head">
-            <span class="price-name">오미자청 선물세트</span>
+            <span class="price-name">오미자청 선물세트<svg class="xmas xmas-title-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg></span>
             <span class="badge badge-green">무료배송</span>
           </div>
           <p class="price-size">500ml × 2병</p>
@@ -1396,7 +1639,7 @@ button{font-family:inherit;}
           </div>
           <div class="product-body">
             <span class="badge badge-green">제철 수액</span>
-            <h3>자작나무 수액</h3>
+            <h3>자작나무 수액<svg class="xmas xmas-title-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg></h3>
             <p class="product-desc">제철에 맞춰 준비하는 자작나무 수액입니다.</p>
             <p class="sap-tbd"><span class="tbd">판매 시기 · 가격 · 배송 별도 문의</span></p>
             <button type="button" class="btn btn-outline btn-sm product-cta" data-pick="자작나무·고로쇠 수액" aria-label="자작나무·고로쇠 수액 문자로 문의하기">문자로 문의하기</button>
@@ -1410,7 +1653,7 @@ button{font-family:inherit;}
           </div>
           <div class="product-body">
             <span class="badge badge-green">제철 수액</span>
-            <h3>고로쇠 수액</h3>
+            <h3>고로쇠 수액<svg class="xmas xmas-title-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg></h3>
             <p class="product-desc">제철에 맞춰 준비하는 고로쇠 수액입니다.</p>
             <p class="sap-tbd"><span class="tbd">판매 시기 · 가격 · 배송 별도 문의</span></p>
             <button type="button" class="btn btn-outline btn-sm product-cta" data-pick="자작나무·고로쇠 수액" aria-label="고로쇠 수액 문자로 문의하기">문자로 문의하기</button>
@@ -1419,6 +1662,13 @@ button{font-family:inherit;}
       </div>
     </div>
   </section>
+
+  <!-- [HOLIDAY 2026] 섹션 구분선 -->
+  <div class="xmas xmas-divider xmas-divider--tight" aria-hidden="true">
+    <span class="xmas-divider-line"></span>
+    <svg class="xmas-divider-icon" aria-hidden="true"><use href="#xmas-flake"/></svg>
+    <span class="xmas-divider-line"></span>
+  </div>
 
   <!-- ==========================================================================
        문의하기 (간편 문자 문의 + 문의전화)
@@ -1432,7 +1682,7 @@ button{font-family:inherit;}
       </div>
 
       <div class="inquiry-card">
-        <h3>문자 문의 문구 만들기</h3>
+        <h3>문자 문의 문구 만들기<svg class="xmas xmas-title-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg></h3>
         <p class="inquiry-lead">해당하는 품목을 눌러 주세요. 여러 개를 한 번에 골라도 됩니다.</p>
 
         <fieldset class="chips-field">
@@ -1471,7 +1721,7 @@ button{font-family:inherit;}
 
       <!-- 문의전화 (두 번호 모두 바로 연결) -->
       <div class="contact-card" id="contact-phones">
-        <h3>문의전화</h3>
+        <h3>문의전화<svg class="xmas xmas-title-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg></h3>
         <p class="contact-note">전화로 편하게 문의하시거나, 문자로 문의해 주세요. 문자 버튼을 누르면 위에서 만든 문구가 그대로 채워집니다.</p>
 
         <div class="phone-row">
@@ -1506,6 +1756,13 @@ button{font-family:inherit;}
       </div>
     </div>
   </section>
+
+  <!-- [HOLIDAY 2026] 섹션 구분선 -->
+  <div class="xmas xmas-divider xmas-divider--tight" aria-hidden="true">
+    <span class="xmas-divider-line"></span>
+    <svg class="xmas-divider-icon" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg>
+    <span class="xmas-divider-line"></span>
+  </div>
 
   <!-- ==========================================================================
        오시는 길 / 안내
@@ -1558,6 +1815,13 @@ button{font-family:inherit;}
     </div>
   </section>
 
+  <!-- [HOLIDAY 2026] 섹션 구분선 -->
+  <div class="xmas xmas-divider xmas-divider--tight" aria-hidden="true">
+    <span class="xmas-divider-line"></span>
+    <svg class="xmas-divider-icon" aria-hidden="true"><use href="#xmas-flake"/></svg>
+    <span class="xmas-divider-line"></span>
+  </div>
+
 </main>
 
 <!-- ==========================================================================
@@ -1565,6 +1829,11 @@ button{font-family:inherit;}
      ========================================================================== -->
 <footer class="site-footer">
   <div class="container">
+    <!-- [HOLIDAY 2026] 연말 인사 배지 -->
+    <p class="xmas xmas-foot-greeting">
+      <svg class="xmas-greeting-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg>
+      <span>따뜻한 연말 보내세요</span>
+    </p>
     <p class="foot-brand">거창 가북면 산골 · 오미자와 수액</p>
     <p class="foot-contact">
       문의전화
@@ -1627,6 +1896,17 @@ button{font-family:inherit;}
   'use strict';
 
   var doc = document.documentElement;
+
+  /* ---------- [HOLIDAY 2026] 연말 장식: 2027-01-01 00:00(한국 시간)까지 자동으로 켜짐 ---------- */
+  var YEAR_END_UNTIL = new Date('2027-01-01T00:00:00+09:00');
+  if (new Date() < YEAR_END_UNTIL) {
+    doc.classList.add('is-year-end');
+    var yearEndLeft = YEAR_END_UNTIL.getTime() - Date.now();
+    if (yearEndLeft > 0) {
+      setTimeout(function(){ doc.classList.remove('is-year-end'); }, Math.min(yearEndLeft, 2147483647));
+    }
+  }
+
   var header = document.getElementById('siteHeader');
   var bar = document.getElementById('contactBar');
   var toast = document.getElementById('toast');
