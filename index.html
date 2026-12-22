@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#141110" id="themeColorMeta">
 <meta name="format-detection" content="telephone=no">
 <title>거창 가북면 산골에서 직접 키운 오미자 · 수액</title>
 <meta name="description" content="경남 거창군 가북면 송정길 83에서 직접 키운 오미자와 제철 수액을 소개합니다. KBS 인간극장·EBS 한국기행에 소개된 그 산골의 정성. 문의전화 010-9838-3558, 010-9063-1037.">
@@ -27,7 +27,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='8' cy='13' r='4' fill='%238c1d2e'/%3E%3Ccircle cx='15' cy='10.5' r='3.8' fill='%23a3263a'/%3E%3Ccircle cx='16' cy='16.4' r='3.6' fill='%236e1422'/%3E%3Cpath d='M12 6.4c1.2-2.2 3-3.4 5.3-3.4-.3 2.4-1.7 4.2-4 4.9' fill='%232c4a3e'/%3E%3C/svg%3E">
 
 <!--
-  거창 가북면 오미자·수액 홍보사이트 초안 (2026-12-22)
+  거창 가북면 오미자·수액 홍보사이트 초안 (2026-12-22 · 눈 편한 다크모드 기본 + 화면 밝기 전환 버튼)
   확정된 정보
     · 문의전화: 010-9838-3558, 010-9063-1037 (화면에는 '문의전화'로만 표기)
     · 오미자청 1.5L × 3병 120,000원 / 선물세트 500ml × 2병 50,000원 (두 구성 모두 무료배송)
@@ -38,6 +38,15 @@
     · 카카오톡 채널: #location 안의 "추후 오픈"
 -->
 
+<!-- [THEME 2026-12-22] 첫 화면이 그려지기 전에 저장된 화면 밝기를 바로 적용합니다. (기본값: 다크) -->
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('omija-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  }catch(e){}
+})();
+</script>
 <style>
 /* ==========================================================================
    기본 설정
@@ -1323,6 +1332,274 @@ html.is-year-end .xmas-foot-greeting{
   html.is-year-end .xmas-flake{display:none;}
   html.is-year-end .xmas-garland::after{animation:none; opacity:.5;}
 }
+
+/* ==========================================================================
+   [THEME 2026-12-22] 화면 밝기 전환 버튼 + 눈 편한 다크모드(기본)
+   - <html data-theme="dark">가 기본값, 라이트는 data-theme="light"
+   - 선택은 localStorage('omija-theme')에 저장되어 다음 방문에도 유지됩니다.
+   - 라이트 테마는 위의 기존 색·스타일을 그대로 쓰고, 아래는 다크 테마 덮어쓰기입니다.
+   ========================================================================== */
+html[data-theme="dark"]{color-scheme:dark; scrollbar-color:#554A42 #141110;}
+html[data-theme="light"]{color-scheme:light;}
+
+/* 상단 화면 밝기 전환 버튼 (터치 영역 44px 이상) */
+.theme-toggle{
+  flex:none; display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  min-width:44px; min-height:44px; padding:0 12px;
+  border-radius:999px; border:1.5px solid var(--line-strong);
+  background:var(--paper); color:var(--ink);
+  font-family:inherit; font-size:13.5px; font-weight:800; letter-spacing:-.01em; line-height:1;
+  white-space:nowrap; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .2s ease, color .2s ease, border-color .2s ease, transform .12s ease;
+}
+.theme-toggle:hover{border-color:var(--burgundy); background:var(--burgundy-tint); color:var(--burgundy-deep);}
+.theme-toggle:active{transform:scale(.96);}
+.theme-toggle-ico{display:block; font-size:16px; line-height:1;}
+.theme-toggle-label{display:block;}
+
+@media (max-width:899px){
+  .header-inner{gap:6px; padding:0 8px;}
+  .main-nav{gap:0;}
+  .main-nav a{padding:0 7px; font-size:13.5px;}
+  .theme-toggle{gap:4px; padding:0 9px; font-size:13px;}
+}
+@media (max-width:359px){
+  .theme-toggle{padding:0; width:44px;}
+  .theme-toggle-label{display:none;}
+}
+
+/* ---------- 다크 테마 색 토큰 (따뜻한 차콜·에스프레소) ---------- */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --cream:#141110;
+  --cream-deep:#1B1715;
+  --paper:#241F1C;
+  --ink:#F2EAE2;
+  --ink-soft:#E1D6CB;
+  --muted:#C8BCB1;
+  --burgundy:#A3263A;
+  --burgundy-deep:#F2B4BB;
+  --burgundy-tint:rgba(242,180,187,.14);
+  --berry-light:#F3BEC3;
+  --green:#2C4A3E;
+  --green-deep:#16231D;
+  --green-tint:rgba(160,199,178,.15);
+  --line:#3A322C;
+  --line-strong:#554A42;
+  --shadow-sm:0 2px 10px rgba(0,0,0,.30);
+  --shadow-md:0 14px 36px rgba(0,0,0,.36);
+  --shadow-lg:0 24px 60px rgba(0,0,0,.48);
+}
+html[data-theme="dark"] ::selection{background:rgba(242,180,187,.32); color:#FFF8F2;}
+html[data-theme="dark"] :focus-visible{outline-color:rgba(244,185,192,.78);}
+
+/* 버튼 */
+html[data-theme="dark"] .skip-link{background:#A3263A; color:#FFF8F2;}
+html[data-theme="dark"] .btn-primary{
+  background:var(--burgundy); color:#FFF8F2;
+  box-shadow:0 8px 20px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+}
+html[data-theme="dark"] .btn-primary:hover{background:#B22E44;}
+html[data-theme="dark"] .btn-ghost-light{
+  background:rgba(36,31,28,.92); color:#F2B4BB; border-color:rgba(242,180,187,.38);
+  box-shadow:0 8px 22px rgba(0,0,0,.32);
+}
+html[data-theme="dark"] .btn-ghost-light:hover{background:#2E2622;}
+html[data-theme="dark"] .btn-outline{background:#2A2420; color:#F2B4BB; border-color:rgba(242,180,187,.42);}
+html[data-theme="dark"] .btn-outline:hover{border-color:#F2B4BB; background:rgba(242,180,187,.13);}
+
+/* 헤더 */
+html[data-theme="dark"] .site-header{background:rgba(20,17,16,.92); border-bottom-color:rgba(58,50,44,.9);}
+html[data-theme="dark"] .site-header.scrolled{box-shadow:0 6px 22px rgba(0,0,0,.45);}
+html[data-theme="dark"] .main-nav a:hover{color:#F2B4BB; background:rgba(242,180,187,.12);}
+html[data-theme="dark"] .main-nav a.active{color:#F2B4BB; background:rgba(242,180,187,.14);}
+html[data-theme="dark"] .theme-toggle{background:#241F1C; color:#F2EAE2; border-color:#554A42;}
+html[data-theme="dark"] .theme-toggle:hover{background:rgba(242,180,187,.14); border-color:#E8A0A8; color:#F6C3C8;}
+
+/* 히어로(모바일: 사진 위 글씨) */
+html[data-theme="dark"] .hero{background:#1c1411;}
+
+/* 공통 섹션 */
+html[data-theme="dark"] .eyebrow{color:#F2B4BB;}
+html[data-theme="dark"] .gallery-thumb{background:#2C2622;}
+html[data-theme="dark"] .gallery-zoom{background:rgba(28,23,20,.86); color:#F2EAE2; border:1px solid rgba(255,255,255,.14);}
+html[data-theme="dark"] .gallery-cap::before{background:#E8A0A8;}
+html[data-theme="dark"] .gallery-item:focus-visible .gallery-thumb{outline-color:rgba(244,185,192,.72);}
+
+/* 방송 이야기 — 깊은 산골 숲 그린 */
+html[data-theme="dark"] .sec-broadcast{background:linear-gradient(180deg,#1E3028 0%,#182620 100%); color:#F5EEE4;}
+html[data-theme="dark"] .sec-broadcast::before{
+  background:
+    radial-gradient(760px 360px at 88% -8%, rgba(255,235,205,.07), transparent 62%),
+    radial-gradient(620px 360px at -6% 108%, rgba(160,38,58,.38), transparent 66%);
+}
+html[data-theme="dark"] .sec-broadcast .eyebrow{color:var(--berry-light);}
+html[data-theme="dark"] .sec-broadcast .sec-head h2{color:#F7F1E7;}
+html[data-theme="dark"] .sec-broadcast .sec-desc{color:#E0D6CA;}
+html[data-theme="dark"] .video-card{border-color:rgba(242,180,187,.14); box-shadow:0 18px 44px rgba(0,0,0,.38);}
+html[data-theme="dark"] .video-thumb{background:#2C2622;}
+html[data-theme="dark"] .video-play{background:#F5EDE3; color:var(--burgundy); box-shadow:0 10px 28px rgba(0,0,0,.45);}
+html[data-theme="dark"] .video-badge{background:rgba(242,180,187,.15); color:#F2B4BB;}
+html[data-theme="dark"] .video-badge--kbs{background:rgba(160,199,178,.16); color:#B9D6C5;}
+html[data-theme="dark"] .video-link{color:#F2B4BB;}
+html[data-theme="dark"] .video-link:hover{color:#FFD1D6;}
+
+/* 상품 안내 */
+html[data-theme="dark"] .product-media{background:#2C2622;}
+html[data-theme="dark"] .badge-burgundy{background:#A3263A; color:#FFF8F2;}
+html[data-theme="dark"] .badge-green{background:rgba(160,199,178,.16); color:#B9D6C5;}
+html[data-theme="dark"] .spec > div{background:#2C2622; border-color:#3B332D;}
+html[data-theme="dark"] .tbd{background:rgba(200,188,177,.10); border-color:#6A5B4E; color:#D9CCBF;}
+html[data-theme="dark"] .product-note strong{color:#F2B4BB;}
+html[data-theme="dark"] .price-value{color:#F2B4BB;}
+html[data-theme="dark"] .subhead{color:var(--ink);}
+html[data-theme="dark"] .subhead::before{background:linear-gradient(180deg,#9CC4AD,#5E8E77);}
+html[data-theme="dark"] .product-media--empty{
+  background:linear-gradient(150deg,#24342C 0%,#1B2822 100%);
+  border-color:#456354; color:#A9CDB9;
+}
+
+/* 문의하기 */
+html[data-theme="dark"] #inquiry{background:linear-gradient(180deg, rgba(25,21,19,0) 0%, #191513 22%, #191513 100%);}
+html[data-theme="dark"] .chip{background:#2C2622; color:#E1D6CB; border-color:#554A42;}
+html[data-theme="dark"] .chip::before{border-color:#8A7B6E; background:#2C2622;}
+html[data-theme="dark"] .chip[aria-pressed="true"]{
+  background:var(--burgundy); border-color:var(--burgundy); color:#FFF8F2;
+  box-shadow:0 6px 16px rgba(0,0,0,.4);
+}
+html[data-theme="dark"] .chip[aria-pressed="true"]::before{
+  border-color:#fff; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238c1d2e' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/12px 12px no-repeat;
+}
+html[data-theme="dark"] .chip.ping{animation:chipPingDark .7s ease;}
+@keyframes chipPingDark{
+  0%{box-shadow:0 0 0 0 rgba(242,180,187,.42);}
+  100%{box-shadow:0 0 0 14px rgba(242,180,187,0);}
+}
+html[data-theme="dark"] .memo-field textarea,
+html[data-theme="dark"] .memo-field input[type="text"]{background:#2A2420; color:#F2EAE2; border-color:#554A42;}
+html[data-theme="dark"] .memo-field textarea::placeholder,
+html[data-theme="dark"] .memo-field input[type="text"]::placeholder{color:#A79A8E;}
+html[data-theme="dark"] .memo-field textarea:focus,
+html[data-theme="dark"] .memo-field input[type="text"]:focus{border-color:#E8A0A8; box-shadow:0 0 0 4px rgba(232,160,168,.18);}
+html[data-theme="dark"] .msg-preview{background:#2A2420; border-color:#5A4C41; color:#F2EAE2;}
+html[data-theme="dark"] #copyBtn.is-done{background:#35604E; box-shadow:0 8px 20px rgba(0,0,0,.4);}
+html[data-theme="dark"] .phone-row{border-top-color:#3A322C;}
+html[data-theme="dark"] .phone-num{color:#F2B4BB;}
+
+/* 오시는 길 · 안내 */
+html[data-theme="dark"] .loc-row{border-top-color:#3A322C;}
+html[data-theme="dark"] .loc-icon{background:rgba(242,180,187,.14); color:#F2B4BB;}
+html[data-theme="dark"] .loc-value a{color:#F2B4BB;}
+html[data-theme="dark"] .notice-card{background:#1E1A17; border-color:#3A322C;}
+html[data-theme="dark"] .notice-card li::before{background:#E8A0A8;}
+
+/* 푸터 */
+html[data-theme="dark"] .site-footer{background:linear-gradient(180deg,#182720 0%,#111B17 100%); color:#E6DDD1;}
+html[data-theme="dark"] .foot-contact{color:#D6CCBE;}
+html[data-theme="dark"] .foot-note{color:#BDB2A4;}
+
+/* 하단 고정 문의 바 · 토스트 */
+html[data-theme="dark"] .contact-bar{
+  background:rgba(22,18,16,.95); border-top-color:#3A322C;
+  box-shadow:0 -8px 28px rgba(0,0,0,.5);
+}
+html[data-theme="dark"] .bar-numbers a{color:#C8BCB1;}
+html[data-theme="dark"] .bar-numbers a strong{color:#F2B4BB;}
+html[data-theme="dark"] .bar-sep{color:#9A8B7E;}
+html[data-theme="dark"] .toast{background:rgba(242,234,226,.97); color:#241F1C; box-shadow:0 14px 36px rgba(0,0,0,.5);}
+
+@media (min-width:900px){
+  html[data-theme="dark"] .hero{
+    background:
+      radial-gradient(1100px 620px at 82% 16%, rgba(140,29,46,.30) 0%, rgba(140,29,46,0) 62%),
+      radial-gradient(800px 480px at 8% 96%, rgba(190,150,90,.08) 0%, rgba(190,150,90,0) 60%),
+      linear-gradient(180deg, #1B1614 0%, #141110 100%);
+  }
+  html[data-theme="dark"] .hero-media{box-shadow:0 30px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(242,180,187,.10);}
+  html[data-theme="dark"] .hero-copy{color:var(--ink);}
+  html[data-theme="dark"] .hero-eyebrow{color:#F2B4BB; background:rgba(36,31,28,.82); border-color:rgba(242,180,187,.3); box-shadow:none;}
+  html[data-theme="dark"] .hero-eyebrow::before{background:#E8A0A8;}
+  html[data-theme="dark"] .hero h1{color:var(--ink);}
+  html[data-theme="dark"] .hero h1 .h1-lead{color:var(--ink-soft);}
+  html[data-theme="dark"] .hero h1 .hero-hl{color:#F2B4BB;}
+  html[data-theme="dark"] .hero-sub{color:var(--ink-soft);}
+  html[data-theme="dark"] .hero .btn-ghost-light{background:#2A2420; color:#F2B4BB; border-color:rgba(242,180,187,.4); box-shadow:0 8px 22px rgba(0,0,0,.32);}
+  html[data-theme="dark"] .hero .btn-ghost-light:hover{background:#352C27;}
+  html[data-theme="dark"] .hero-phone{color:var(--muted);}
+  html[data-theme="dark"] .hero-phone a{color:#F2B4BB; text-decoration-color:rgba(242,180,187,.45);}
+  html[data-theme="dark"] .contact-bar{background:rgba(28,23,20,.97); border-color:#4A3F37; box-shadow:0 18px 44px rgba(0,0,0,.55);}
+}
+
+/* ---------- 크리스마스 장식 — 다크 배경에서 은은하고 따뜻하게 ---------- */
+html[data-theme="dark"].is-year-end{
+  --xmas-gold:#D9B36A;
+  --xmas-gold-bright:#F3D796;
+  --xmas-gold-line:rgba(226,189,120,.42);
+  --xmas-berry:#B8394D;
+}
+html[data-theme="dark"].is-year-end .xmas-garland > svg{filter:brightness(1.18) saturate(1.08) drop-shadow(0 2px 6px rgba(0,0,0,.45));}
+html[data-theme="dark"].is-year-end .site-header{border-bottom-color:var(--xmas-gold-line);}
+html[data-theme="dark"].is-year-end .site-header::after{
+  background:linear-gradient(90deg, rgba(226,189,120,0) 0%, rgba(232,198,134,.82) 18%, rgba(196,74,96,.6) 50%, rgba(232,198,134,.82) 82%, rgba(226,189,120,0) 100%);
+}
+html[data-theme="dark"].is-year-end .xmas-greeting{
+  background:rgba(32,24,20,.66); border-color:rgba(232,198,134,.5); color:#F8E9C8;
+  box-shadow:0 4px 16px rgba(0,0,0,.28); text-shadow:0 1px 8px rgba(0,0,0,.35);
+}
+html[data-theme="dark"] .xmas-greeting-ico use{filter:brightness(1.2);}
+html[data-theme="dark"] .xmas-title-ico use{filter:brightness(1.45) saturate(1.05);}
+html[data-theme="dark"].is-year-end .xmas-flake--white{--c:rgba(255,246,232,.86); filter:drop-shadow(0 0 1.5px rgba(255,225,170,.35));}
+html[data-theme="dark"].is-year-end .xmas-flake--gold{--c:#F1D193; filter:drop-shadow(0 0 2.5px rgba(241,209,147,.55));}
+html[data-theme="dark"].is-year-end .xmas-divider-line{
+  background:linear-gradient(90deg, rgba(226,189,120,0) 0%, #C9A35C 58%, rgba(190,70,90,.62) 100%);
+}
+html[data-theme="dark"].is-year-end .xmas-divider-line:last-child{
+  background:linear-gradient(270deg, rgba(226,189,120,0) 0%, #C9A35C 58%, rgba(190,70,90,.62) 100%);
+}
+html[data-theme="dark"].is-year-end .xmas-divider-icon{
+  background:#241F1C; border-color:rgba(226,189,120,.5); color:#E5C07B;
+  box-shadow:0 2px 10px rgba(0,0,0,.5), 0 0 14px rgba(226,189,120,.16);
+}
+html[data-theme="dark"].is-year-end .xmas-divider-icon use{filter:brightness(1.4) saturate(1.05);}
+html[data-theme="dark"].is-year-end .video-card,
+html[data-theme="dark"].is-year-end .product-card,
+html[data-theme="dark"].is-year-end .price-card,
+html[data-theme="dark"].is-year-end .inquiry-card,
+html[data-theme="dark"].is-year-end .contact-card,
+html[data-theme="dark"].is-year-end .loc-card{border-color:var(--xmas-gold-line);}
+html[data-theme="dark"].is-year-end .product-card,
+html[data-theme="dark"].is-year-end .inquiry-card,
+html[data-theme="dark"].is-year-end .contact-card{box-shadow:var(--shadow-md), 0 0 0 1px rgba(226,189,120,.14);}
+html[data-theme="dark"].is-year-end .price-card{box-shadow:var(--shadow-sm), 0 0 0 1px rgba(226,189,120,.16);}
+html[data-theme="dark"].is-year-end .product-card--feature::after,
+html[data-theme="dark"].is-year-end .inquiry-card::after,
+html[data-theme="dark"].is-year-end .contact-card::after{
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2056%2056%22%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%2226%22%20fill%3D%22%23241F1C%22%20stroke%3D%22%23D9B36A%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%2222.2%22%20fill%3D%22none%22%20stroke%3D%22%238C6F42%22%20stroke-width%3D%22.8%22%20stroke-dasharray%3D%221.6%202.6%22%2F%3E%3Cg%20transform%3D%22translate%2810.5%209.5%29%20scale%280.73%29%22%3E%3Cpath%20d%3D%22M24.00%2040.00%20C30.30%2033.61%2029.80%2014.44%2024.00%204.50%20C18.20%2014.44%2017.70%2033.61%2024.00%2040.00%20Z%22%20fill%3D%22%236FA087%22%2F%3E%3Cpath%20d%3D%22M24.00%2035.74%20L24.00%208.76%22%20fill%3D%22none%22%20stroke%3D%22%23CDE4D6%22%20stroke-width%3D%22.7%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M24.00%2040.00%20C24.98%2032.34%2014.64%2019.37%205.50%2015.50%20C6.72%2025.35%2016.36%2038.84%2024.00%2040.00%20Z%22%20fill%3D%22%237FAE92%22%2F%3E%3Cpath%20d%3D%22M21.78%2037.06%20L7.72%2018.44%22%20fill%3D%22none%22%20stroke%3D%22%23CDE4D6%22%20stroke-width%3D%22.7%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M24.00%2040.00%20C31.64%2038.84%2041.28%2025.35%2042.50%2015.50%20C33.36%2019.37%2023.02%2032.34%2024.00%2040.00%20Z%22%20fill%3D%22%236FA087%22%2F%3E%3Cpath%20d%3D%22M26.22%2037.06%20L40.28%2018.44%22%20fill%3D%22none%22%20stroke%3D%22%23CDE4D6%22%20stroke-width%3D%22.7%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M22.50%2039.00%20C24.00%2032.48%2018.06%2016.65%2012.00%209.50%20C11.82%2018.87%2017.22%2034.90%2022.50%2039.00%20Z%22%20fill%3D%22%235A8971%22%2F%3E%3Cpath%20d%3D%22M21.24%2035.46%20L13.26%2013.04%22%20fill%3D%22none%22%20stroke%3D%22%23CDE4D6%22%20stroke-width%3D%22.7%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M25.50%2039.00%20C30.78%2034.90%2036.18%2018.87%2036.00%209.50%20C29.94%2016.65%2024.00%2032.48%2025.50%2039.00%20Z%22%20fill%3D%22%237FAE92%22%2F%3E%3Cpath%20d%3D%22M26.76%2035.46%20L34.74%2013.04%22%20fill%3D%22none%22%20stroke%3D%22%23CDE4D6%22%20stroke-width%3D%22.7%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2237.5%22%20r%3D%223.5%22%20fill%3D%22%23C2475B%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2241%22%20r%3D%222.9%22%20fill%3D%22%23D96A7E%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2241%22%20r%3D%222.9%22%20fill%3D%22%239C2C42%22%2F%3E%3Cpath%20d%3D%22M36.5%204.5l1.35%203.9%203.9%201.35-3.9%201.35-1.35%203.9-1.35-3.9-3.9-1.35%203.9-1.35z%22%20fill%3D%22%23F3D796%22%2F%3E%3Cpath%20d%3D%22M8.5%2030l.85%202.35%202.35.85-2.35.85-.85%202.35-.85-2.35-2.35-.85%202.35-.85z%22%20fill%3D%22%23E5C07B%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.45));
+}
+html[data-theme="dark"].is-year-end .sec-broadcast::after{
+  background:linear-gradient(90deg, rgba(243,215,150,0) 0%, rgba(243,215,150,.55) 28%, rgba(243,215,150,.55) 72%, rgba(243,215,150,0) 100%);
+}
+html[data-theme="dark"].is-year-end .site-footer{
+  background:linear-gradient(180deg, #1A2B23 0%, #111C17 100%);
+  border-top:1px solid var(--xmas-gold-line);
+}
+html[data-theme="dark"].is-year-end .carol-toggle{
+  background:linear-gradient(180deg,#2E2620 0%,#241D19 100%);
+  color:#F5DFAE; border-color:rgba(226,189,120,.72);
+  box-shadow:0 6px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+}
+html[data-theme="dark"].is-year-end .carol-toggle:hover{border-color:#E5C07B;}
+html[data-theme="dark"].is-year-end .carol-toggle.is-on{
+  background:linear-gradient(135deg,#A3263A 0%,#7A1626 100%); color:#FFF3DC;
+  border-color:rgba(243,215,150,.85);
+  box-shadow:0 6px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.14);
+}
+html[data-theme="dark"].is-year-end .xmas-foot-greeting{
+  border-color:rgba(243,215,150,.42); background:rgba(255,255,255,.05); color:#F3E2BD;
+}
+
 </style>
 </head>
 <body>
@@ -1411,6 +1688,10 @@ html.is-year-end .xmas-foot-greeting{
       <a href="#sap">수액 안내</a>
       <a href="#inquiry">문의하기</a>
     </nav>
+    <button type="button" id="themeToggle" class="theme-toggle" aria-label="화면 밝기 전환: 지금은 어두운 화면, 밝은 화면으로 바꾸기" title="밝은 화면으로 바꾸기">
+      <span class="theme-toggle-ico" aria-hidden="true">☀️</span>
+      <span class="theme-toggle-label">밝게</span>
+    </button>
   </div>
 </header>
 
@@ -2121,6 +2402,44 @@ html.is-year-end .xmas-foot-greeting{
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 3000);
   }
+
+  /* ---------- [THEME 2026-12-22] 화면 밝기 전환 (다크 기본 · localStorage 저장) ---------- */
+  var themeToggle = document.getElementById('themeToggle');
+  var themeColorMeta = document.getElementById('themeColorMeta');
+  var THEME_KEY = 'omija-theme';
+  function currentTheme(){
+    return doc.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+  function updateThemeToggle(){
+    if (!themeToggle) return;
+    var dark = currentTheme() === 'dark';
+    var ico = themeToggle.querySelector('.theme-toggle-ico');
+    var label = themeToggle.querySelector('.theme-toggle-label');
+    if (ico) ico.textContent = dark ? '☀️' : '🌙';
+    if (label) label.textContent = dark ? '밝게' : '어둡게';
+    themeToggle.setAttribute('aria-label', dark ? '화면 밝기 전환: 지금은 어두운 화면, 밝은 화면으로 바꾸기' : '화면 밝기 전환: 지금은 밝은 화면, 어두운 화면으로 바꾸기');
+    themeToggle.setAttribute('title', dark ? '밝은 화면으로 바꾸기' : '어두운 화면으로 바꾸기');
+  }
+  function syncThemeColor(){
+    if (themeColorMeta) themeColorMeta.setAttribute('content', currentTheme() === 'dark' ? '#141110' : '#faf7f2');
+  }
+  function applyTheme(theme, persist){
+    doc.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+    if (persist){
+      try { localStorage.setItem(THEME_KEY, theme === 'light' ? 'light' : 'dark'); } catch(e){}
+    }
+    updateThemeToggle();
+    syncThemeColor();
+  }
+  if (themeToggle){
+    themeToggle.addEventListener('click', function(){
+      var next = currentTheme() === 'dark' ? 'light' : 'dark';
+      applyTheme(next, true);
+      showToast(next === 'light' ? '밝은 화면으로 바꿨어요.' : '눈이 편한 어두운 화면으로 바꿨어요.');
+    });
+  }
+  updateThemeToggle();
+  syncThemeColor();
 
   /* ---------- 헤더 그림자 + 메뉴 활성 표시 ---------- */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.main-nav a'));
