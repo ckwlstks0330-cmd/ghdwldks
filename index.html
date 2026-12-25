@@ -44,11 +44,15 @@
     · (2026-12-25 어머님 확인) 오미자청 재료: 갓 딴 생오미자 + 설탕, 그 외 없음
     · (2026-12-25 어머님 확인) 결제: 계좌이체 (입금 계좌는 주문 후 문자로 안내) · 입금 확인되면 바로 발송
     · (2026-12-25 어머님 확인) 용기: 기본 오미자청 1.5L는 플라스틱 병 / 선물세트 500ml만 유리병
+    · (2026-12-25 어머님 확인) 수액: 예전 두 가지(자작·고로)는 팔지 않아 모두 뺐음. 층층나무수액·다래나무수액 1.5L×12병 80,000원 / 1.5L×6병 50,000원, 노각나무수액 1.5L×12병 150,000원 / 1.5L×6병 80,000원
+    · (2026-12-25 어머님 확인) 수액 공통: 무료배송(제주·섬 포함 전 지역 동일), 입금 확인되면 바로 발송, 개봉 후 냉장 4~5일 안에 드시고 남은 것은 냉동 보관 권장, 현금영수증 발급 가능
+    · (2026-12-25 어머님 확인) 생칡즙: 100mL × 50포 한 박스 60,000원 · 무료배송. 재료는 산에서 나는 칡뿌리를 갈아 만든 생칡즙. 보관·소비기한은 확인 안 됨(쓰지 않음)
     · 식품 영업신고: 안 되어 있음(2026-12-25 확인) — 확정될 때까지 사이트에 쓰지 않음
     · 아직 확인 안 된 것(지어 쓰지 않음): 파손 시 처리, 소비기한·보관 기간, 타서 먹는 비율
+    · 수액 사진(병 라벨·받는 모습)은 아직 없음 — #products 안 수액 카드의 빈 칸(.product-media--empty)에 나중에 넣기
   추후 확정되면 바꿀 부분
     · 문의전화를 바꿀 때: 이 파일에서 010-9838-3558, 010-9063-1037을 모두 찾아 바꾸기 (tel:/sms: 링크·화면 표기 모두 포함)
-    · 수액 판매 시기·가격·배송비: #products 안의 "봄 소식" 카드(#sap)
+    · 수액 카드 사진: #products 안 '수액 안내'(#sap) 카드의 .product-media--empty 자리
     · 카카오톡 채널: #location 안에 숨겨 둔 줄(hidden)
 -->
 
@@ -646,6 +650,7 @@ button{font-family:inherit;}
 }
 
 .sap-grid{display:grid; gap:12px;}
+.sap-grid.sap-grid--one{grid-template-columns:1fr;}
 
 .sap-card{
   display:grid; grid-template-columns:88px minmax(0,1fr);
@@ -1684,10 +1689,11 @@ html.bar-auto .contact-bar.is-away{
   html[data-theme="dark"] .hero-price{background:#2A2420; border-color:rgba(242,180,187,.3);}
 }
 
-/* 5) 수액 봄 소식 한 칸 */
+/* 5) 수액 안내 */
 .sap-note{margin-top:22px; box-shadow:var(--shadow-sm);}
 .sap-note .product-body h3{font-size:20px;}
 .sap-note .product-desc{margin-bottom:14px;}
+.sap-common{max-width:none; margin:16px 0 0;}
 
 /* 6) 14px보다 작던 글자 */
 .badge, .spec dt, .tbd, .video-badge, .video-date, .loc-label, .phone-label,
@@ -1940,15 +1946,103 @@ html.is-year-end .xmas-greeting, html.is-year-end .xmas-foot-greeting, html.is-y
         </article>
       </div>
 
-      <!-- 수액 봄 소식 (판매가 정해지면 이 카드에 가격과 날짜를 넣기) -->
-      <article class="product-card sap-note" id="sap">
-        <div class="product-body">
-          <span class="badge badge-green">봄 소식</span>
-          <h3>자작나무 · 고로쇠 수액<svg class="xmas xmas-title-ico" aria-hidden="true"><use href="#xmas-holly-sprig"/></svg></h3>
-          <p class="product-desc">수액은 늦겨울에서 봄 사이에만 나옵니다. 판매를 시작하면 이곳에 가격과 날짜를 올리겠습니다.</p>
-          <button type="button" class="btn btn-outline btn-sm product-cta" data-pick="자작나무·고로쇠 수액" aria-label="자작나무·고로쇠 수액 문자로 문의하기">문자로 문의하기</button>
-        </div>
-      </article>
+      <!-- 생칡즙 (2026-12-25 확인: 100mL × 50포 한 박스 60,000원 · 무료배송. 보관·소비기한은 아직 확인 안 됨) -->
+      <h3 class="subhead" id="chik">생칡즙</h3>
+      <p class="subdesc">산에서 나는 칡뿌리를 갈아 만든 생칡즙입니다.</p>
+
+      <div class="sap-grid sap-grid--one">
+        <article class="product-card sap-card">
+          <div class="product-media product-media--empty" aria-hidden="true">
+            <svg class="ico"><use href="#i-drop"/></svg>
+            <span>사진 준비 중</span>
+          </div>
+          <div class="product-body">
+            <div class="product-badges">
+              <span class="badge badge-green">무료배송</span>
+            </div>
+            <h3>생칡즙</h3>
+            <dl class="spec">
+              <div><dt>구성</dt><dd>100mL × 50포 (한 박스)</dd></div>
+              <div><dt>가격</dt><dd>60,000원</dd></div>
+              <div><dt>배송</dt><dd>무료배송</dd></div>
+            </dl>
+            <button type="button" class="btn btn-outline btn-sm product-cta" data-pick="생칡즙" aria-label="생칡즙 문자로 문의하기">문자로 문의하기</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 수액 안내 (2026-12-25 어머님 확인: 예전 두 가지는 팔지 않고, 아래 세 가지를 팝니다. 사진은 아직 없어 빈 칸으로 둠) -->
+      <h3 class="subhead" id="sap">수액 안내</h3>
+      <p class="subdesc">수액은 아래 세 가지를 팝니다. 두 구성 모두 무료배송입니다. 원하시는 구성을 고르면 보낼 문자가 바로 만들어져요.</p>
+
+      <div class="sap-grid">
+        <article class="product-card sap-card">
+          <div class="product-media product-media--empty" aria-hidden="true">
+            <svg class="ico"><use href="#i-drop"/></svg>
+            <span>사진 준비 중</span>
+          </div>
+          <div class="product-body">
+            <div class="product-badges">
+              <span class="badge badge-green">제철 수액</span>
+              <span class="badge badge-green">무료배송</span>
+            </div>
+            <h3>층층나무수액</h3>
+            <dl class="spec">
+              <div><dt>1.5L × 12병</dt><dd>80,000원</dd></div>
+              <div><dt>1.5L × 6병</dt><dd>50,000원</dd></div>
+            </dl>
+            <button type="button" class="btn btn-outline btn-sm product-cta" data-pick="층층나무수액" aria-label="층층나무수액 문자로 문의하기">문자로 문의하기</button>
+          </div>
+        </article>
+
+        <article class="product-card sap-card">
+          <div class="product-media product-media--empty" aria-hidden="true">
+            <svg class="ico"><use href="#i-drop"/></svg>
+            <span>사진 준비 중</span>
+          </div>
+          <div class="product-body">
+            <div class="product-badges">
+              <span class="badge badge-green">제철 수액</span>
+              <span class="badge badge-green">무료배송</span>
+            </div>
+            <h3>다래나무수액</h3>
+            <dl class="spec">
+              <div><dt>1.5L × 12병</dt><dd>80,000원</dd></div>
+              <div><dt>1.5L × 6병</dt><dd>50,000원</dd></div>
+            </dl>
+            <button type="button" class="btn btn-outline btn-sm product-cta" data-pick="다래나무수액" aria-label="다래나무수액 문자로 문의하기">문자로 문의하기</button>
+          </div>
+        </article>
+
+        <article class="product-card sap-card">
+          <div class="product-media product-media--empty" aria-hidden="true">
+            <svg class="ico"><use href="#i-drop"/></svg>
+            <span>사진 준비 중</span>
+          </div>
+          <div class="product-body">
+            <div class="product-badges">
+              <span class="badge badge-green">제철 수액</span>
+              <span class="badge badge-green">무료배송</span>
+            </div>
+            <h3>노각나무수액</h3>
+            <dl class="spec">
+              <div><dt>1.5L × 12병</dt><dd>150,000원</dd></div>
+              <div><dt>1.5L × 6병</dt><dd>80,000원</dd></div>
+            </dl>
+            <button type="button" class="btn btn-outline btn-sm product-cta" data-pick="노각나무수액" aria-label="노각나무수액 문자로 문의하기">문자로 문의하기</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="notice-card sap-common">
+        <h3>수액 공통 안내</h3>
+        <ul>
+          <li>수액도 무료배송이며, 제주·섬을 포함한 전 지역 모두 같은 조건입니다.</li>
+          <li>입금이 확인되면 바로 보내 드립니다.</li>
+          <li>개봉 후에는 냉장 보관하고 4~5일 안에 드세요. 남은 것은 냉동 보관을 권합니다.</li>
+          <li>현금영수증 발급이 가능합니다.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -2133,7 +2227,10 @@ html.is-year-end .xmas-greeting, html.is-year-end .xmas-foot-greeting, html.is-y
           <div class="chips">
             <button type="button" class="chip" data-chip="오미자청 1.5L × 3병(12만원)" aria-pressed="false">오미자청 1.5L × 3병(12만원)</button>
             <button type="button" class="chip" data-chip="선물세트 500ml × 2병(5만원)" aria-pressed="false">선물세트 500ml × 2병(5만원)</button>
-            <button type="button" class="chip" data-chip="자작나무·고로쇠 수액" aria-pressed="false">자작나무·고로쇠 수액</button>
+            <button type="button" class="chip" data-chip="층층나무수액" aria-pressed="false">층층나무수액</button>
+            <button type="button" class="chip" data-chip="다래나무수액" aria-pressed="false">다래나무수액</button>
+            <button type="button" class="chip" data-chip="노각나무수액" aria-pressed="false">노각나무수액</button>
+            <button type="button" class="chip" data-chip="생칡즙" aria-pressed="false">생칡즙</button>
             <button type="button" class="chip" data-chip="배송·기타 문의" aria-pressed="false">배송·기타 문의</button>
           </div>
         </fieldset>
@@ -2259,7 +2356,9 @@ html.is-year-end .xmas-greeting, html.is-year-end .xmas-foot-greeting, html.is-y
           <li>기본 오미자청은 플라스틱 병, 선물세트는 유리병에 담아 보냅니다.</li>
           <li>주문은 계좌이체로 받습니다. 입금 계좌는 주문하신 뒤 문자로 안내드립니다.</li>
           <li>입금이 확인되면 바로 보내 드립니다.</li>
-          <li>자작나무 수액과 고로쇠 수액은 늦겨울에서 봄 사이에 준비합니다.</li>
+          <li>수액은 층층나무수액 · 다래나무수액 · 노각나무수액 세 가지를 팝니다. 가격과 안내는 위 상품 안내에 있습니다.</li>
+          <li>생칡즙은 100mL × 50포 한 박스 60,000원이며, 무료배송입니다.</li>
+          <li>현금영수증 발급이 가능합니다.</li>
         </ul>
       </div>
     </div>
